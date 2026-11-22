@@ -7,6 +7,7 @@ import type { Screen, SessionGroup, TemplateExerciseRef, WorkoutTemplate } from 
 import { estimateTemplateMinutes, exerciseLibrary, sessionGroups } from '../data'
 import { newTemplateId, readTemplates, writeTemplates } from '../storage'
 import { thumbFallback } from '../utils'
+import { Icon } from '../components/Shared'
 
 function ExercisePickerSheet({exclude,close,onPick}:{exclude:TemplateExerciseRef[],close:()=>void,onPick:(ref:TemplateExerciseRef)=>void}){
  const [group,setGroup]=useState<SessionGroup|'Tous'>('Tous')
@@ -134,6 +135,7 @@ export function MesSeances({setScreen}:{setScreen:(s:Screen)=>void}){
   <section className="v9TemplateList">
    {templates.map(t=><div key={t.id} className="v9TemplateRow">
     <button className="v9TemplateSelect" onClick={()=>setEditingId(t.id)}>
+     <span className="v9TemplateIcon"><Icon name="dumbbell" size={17}/></span>
      <span><b>{t.name}</b><em>{t.exercises.length} exercice{t.exercises.length>1?'s':''} · ~{estimateTemplateMinutes(t)} min</em></span>
      <i>›</i>
     </button>

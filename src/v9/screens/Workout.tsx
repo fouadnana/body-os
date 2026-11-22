@@ -115,13 +115,25 @@ function Exercise({item,index,total,templateName,setView,onDone,onSwipe,isReplac
  }
  return <main className="v9Page v9Exercise"><header className="v9TitleBar"><button onClick={()=>setView('session')}>‹</button><div><b>{templateName.toUpperCase()}</b><small>SÉANCE EN COURS</small></div><button className="v93Dots" onClick={()=>setOptionsOpen(true)}>•••</button></header>
   <div className="v9SwipeZone" onPointerDown={onSwipeStart} onPointerUp={onSwipeEnd} onDragStart={e=>e.preventDefault()}>
-  <div className="v9ExerciseHead"><span><small>EXERCICE {index+1}/{total}</small><b>{item.name}</b><em>{item.equipment.toUpperCase()} · {group.toUpperCase()}</em></span></div>
-  <section className="v9Media v93VideoMedia v98Media" onClick={openVideo} role="button" tabIndex={0} onKeyDown={e=>e.key==='Enter'&&openVideo()}><img src={item.img} onError={thumbFallback} draggable={false}/><button onClick={e=>{e.stopPropagation();openVideo()}}>▶</button><div><span>CIBLE&nbsp; {item.target}</span><span>SECONDAIRE&nbsp; {item.secondary}</span></div></section>
+  <div className="v9ExerciseHead">
+   <span><small>EXERCICE {index+1}/{total}</small><b>{item.name}</b><em>{item.equipment.toUpperCase()} · {group.toUpperCase()}</em></span>
+   <button className="v93VideoMedia v9ExerciseThumb" onClick={openVideo} aria-label="Voir la vidéo de l'exercice"><img src={item.img} onError={thumbFallback} draggable={false}/><i>▶</i></button>
   </div>
+  </div>
+  <p className="v9ExerciseMuscles"><b>Cible</b> {item.target} <b>· Secondaire</b> {item.secondary}</p>
   <section className="v93Prescription"><span><small>ZONE REPS</small><b>{item.reps}</b></span><span><small>RIR CIBLE</small><b>{item.rir}</b></span><span><small>REPOS</small><b>{item.rest}</b></span></section>
-  {todaysSets.length>0&&<section className="v9TodaySets"><small>SÉRIES D'AUJOURD'HUI</small>{todaysSets.map((s,i)=><div key={s.id??i}><b>#{i+1}</b><span>{s.weight} kg × {s.reps}</span><em>RIR {s.rir??'—'}</em><button onClick={()=>removeSet(s.id)} aria-label="Supprimer cette série">×</button></div>)}</section>}
-  <section className="v9SetPanel"><small>SÉRIE {todaysSets.length+1}</small><div className="v9Load"><button onClick={()=>setWeight(Math.max(0,weight-2.5))}>−</button><b>{weight}</b><em>KG</em><button onClick={()=>setWeight(weight+2.5)}>+</button></div><div className="v9RepLine"><span>6</span><span>7</span><strong>{reps}</strong><span>9</span><span>10</span></div><input type="range" min="5" max="15" value={reps} onChange={e=>setReps(+e.target.value)}/><div className="v9SetMeta"><span><small>RÉPÉTITIONS</small><b>{reps} REPS</b></span><span><small>RIR</small><div className="v9RirStepper"><button onClick={()=>setRir(Math.max(0,rir-1))}>−</button><b>{rir}</b><button onClick={()=>setRir(Math.min(5,rir+1))}>+</button></div></span></div>
-   {progression&&todaysSets.length===0&&<p className="v9ProgressionNote">💡 {progression.reason}</p>}
+  <section className="v9SetsTable">
+   <div className="v9SetsHead"><span>#</span><span>POIDS (KG)</span><span>RÉP.</span><span>RIR</span></div>
+   {todaysSets.length>0&&<div className="v9TodaySets">{todaysSets.map((s,i)=><div key={s.id??i}><b>#{i+1}</b><span>{s.weight} kg × {s.reps}</span><em>RIR {s.rir??'—'}</em><button onClick={()=>removeSet(s.id)} aria-label="Supprimer cette série">×</button></div>)}</div>}
+   <div className="v9SetPanel"><small>SÉRIE {todaysSets.length+1}</small>
+    <div className="v9SetRow">
+     <i className="v9SetIndex">{todaysSets.length+1}</i>
+     <div className="v9Load"><button onClick={()=>setWeight(Math.max(0,weight-2.5))}>−</button><b>{weight}</b><em>KG</em><button onClick={()=>setWeight(weight+2.5)}>+</button></div>
+     <div className="v9RepStepper"><button onClick={()=>setReps(Math.max(1,reps-1))}>−</button><div className="v9RepLine"><strong>{reps}</strong></div><button onClick={()=>setReps(reps+1)}>+</button></div>
+     <div className="v9RirStepper"><button onClick={()=>setRir(Math.max(0,rir-1))}>−</button><b>{rir}</b><button onClick={()=>setRir(Math.min(5,rir+1))}>+</button></div>
+    </div>
+    {progression&&todaysSets.length===0&&<p className="v9ProgressionNote">💡 {progression.reason}</p>}
+   </div>
   </section>
   <button className="v9LastSet" onClick={()=>setView('history')}><span><small>DERNIÈRE SÉRIE</small><b>{lastSet?`${lastSet.weight} kg × ${lastSet.reps} reps`:'Pas encore de série enregistrée'}</b></span>{lastSet&&<em>{lastSet.date}</em>}<strong>↗</strong></button>
   <div className="v9ExerciseActions"><button onClick={()=>setView('session')}>ANNULER</button><button className="pulse" onClick={validate} disabled={submitting}>✓</button><button onClick={()=>{onDone();setView('session')}}>TERMINER<br/>EXERCICE</button></div>

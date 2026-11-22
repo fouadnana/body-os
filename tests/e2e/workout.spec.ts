@@ -93,14 +93,14 @@ test.describe('Workout — exercise detail', () => {
     await expect(page.locator('.v9Load b')).toHaveText('0')
   })
 
-  test('reps slider updates the rep count', async ({ page }) => {
+  test('reps stepper updates the rep count', async ({ page }) => {
     await page.goto('/')
     await goNav(page, 'Workout')
     await page.locator('.v9ExerciseList button').first().click()
-    const slider = page.locator('.v9SetPanel input[type=range]')
-    await slider.fill('12')
-    await expect(page.locator('.v9RepLine strong')).toHaveText('12')
-    await expect(page.locator('.v9SetMeta b').first()).toHaveText('12 REPS')
+    const before = Number(await page.locator('.v9RepStepper .v9RepLine strong').textContent())
+    await page.locator('.v9RepStepper button').nth(1).click() // +1 rep
+    await page.locator('.v9RepStepper button').nth(1).click() // +1 rep
+    await expect(page.locator('.v9RepStepper .v9RepLine strong')).toHaveText(String(before + 2))
   })
 
   test('validating a set shows a toast and moves to rest', async ({ page }) => {
