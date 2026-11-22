@@ -95,7 +95,7 @@ test.describe('Adaptive Sèche', () => {
     // Regression: the back caret used to be hardcoded to 'coach', stranding
     // users on the demo AI Coach screen when they came from Today instead.
     await page.goto('/')
-    await page.locator('.v104Trajectory').click()
+    await page.locator('.v104PlanCard').click()
     await expect(page.locator('.v103Adaptive')).toBeVisible()
     await page.locator('.v9TitleBar button', { hasText: '‹' }).click()
     await expect(page.locator('.v104Brand')).toBeVisible()
@@ -114,7 +114,7 @@ test.describe('Adaptive Sèche', () => {
     // string, disconnected from the actual editable target (2600 by default,
     // and never updating if the user changed it in Nutrition settings).
     await page.goto('/')
-    await page.locator('.v104Trajectory').click()
+    await page.locator('.v104PlanCard').click()
     await expect(page.locator('.v103Decision')).toContainText('2 600 KCAL MAINTENUES')
 
     await page.goto('/')
@@ -124,7 +124,7 @@ test.describe('Adaptive Sèche', () => {
     await page.locator('button', { hasText: 'ENREGISTRER' }).click()
 
     await page.goto('/')
-    await page.locator('.v104Trajectory').click()
+    await page.locator('.v104PlanCard').click()
     await expect(page.locator('.v103Decision')).toContainText('2 200 KCAL MAINTENUES')
 
     // the "pourquoi maintenir ?" explanation sheet must match too, not just the button
@@ -137,7 +137,7 @@ test.describe('Adaptive Sèche', () => {
     // literal hardcoded strings, shown identically to every user regardless
     // of their actual data.
     await page.goto('/')
-    await page.locator('.v104Trajectory').click()
+    await page.locator('.v104PlanCard').click()
     await expect(page.locator('.v103DecisionTop b')).toHaveText('MAINTENIR')
     const metrics = page.locator('.v103DecisionMetrics')
     await expect(metrics).toContainText('POIDS 7J')
@@ -156,7 +156,7 @@ test.describe('Adaptive Sèche', () => {
     }
     await page.evaluate((l) => localStorage.setItem('bodyos.daily.log.v1', JSON.stringify(l)), log)
     await page.reload()
-    await page.locator('.v104Trajectory').click()
+    await page.locator('.v104PlanCard').click()
     await expect(page.locator('.v103DecisionTop b')).toHaveText('RÉDUIRE')
     await expect(page.locator('.v103Decision')).toContainText('2 450 KCAL SUGGÉRÉS')
     await page.locator('.v103Decision button').click()
@@ -173,7 +173,7 @@ test.describe('Adaptive Sèche', () => {
     }
     await page.evaluate((l) => localStorage.setItem('bodyos.daily.log.v1', JSON.stringify(l)), log)
     await page.reload()
-    await page.locator('.v104Trajectory').click()
+    await page.locator('.v104PlanCard').click()
     await expect(page.locator('.v103DecisionTop b')).toHaveText('AUGMENTER')
     await expect(page.locator('.v103Decision')).toContainText('2 750 KCAL SUGGÉRÉS')
   })
@@ -187,7 +187,7 @@ test.describe('Adaptive Sèche', () => {
       { date: dateNDaysAgo(0), weight: 90, waist: 96.5 },
     ])
     await page.reload()
-    await page.locator('.v104Trajectory').click()
+    await page.locator('.v104PlanCard').click()
     const metrics = page.locator('.v103DecisionMetrics')
     await expect(metrics.locator('span').nth(0).locator('b')).toHaveText('-2,0 kg')
     await expect(metrics.locator('span').nth(1).locator('b')).toHaveText('-1,5 cm')
@@ -198,7 +198,7 @@ test.describe('Adaptive Sèche', () => {
     // nobody in particular. A brand-new user with no tracked data yet
     // should see week 1.
     await page.goto('/')
-    await page.locator('.v104Trajectory').click()
+    await page.locator('.v104PlanCard').click()
     await expect(page.locator('.v9TitleBar small')).toHaveText('INTELLIGENCE · SEMAINE 1')
 
     await page.goto('/')
@@ -211,7 +211,7 @@ test.describe('Adaptive Sèche', () => {
       localStorage.setItem('bodyos.daily.log.v1', JSON.stringify([{ date: iso, weight: 90 }]))
     })
     await page.reload()
-    await page.locator('.v104Trajectory').click()
+    await page.locator('.v104PlanCard').click()
     await expect(page.locator('.v9TitleBar small')).toContainText('SEMAINE 3')
   })
 
@@ -220,7 +220,7 @@ test.describe('Adaptive Sèche', () => {
     // 92/90/96/88/91 signal array always showing "5/5 FAVORABLES", identical
     // for every user regardless of their actual data.
     await page.goto('/')
-    await page.locator('.v104Trajectory').click()
+    await page.locator('.v104PlanCard').click()
     const scoreCard = page.locator('.v103ScoreGrid section').first()
     await expect(scoreCard.locator('b')).toHaveText('—')
     await expect(scoreCard.locator('strong')).toHaveText('EN ATTENTE')
@@ -244,7 +244,7 @@ test.describe('Adaptive Sèche', () => {
       ]))
     }, { weekAgo: dateNDaysAgo(7), now: dateNDaysAgo(0), recentSet: dateNDaysAgo(1), priorSet: dateNDaysAgo(8) })
     await page.reload()
-    await page.locator('.v104Trajectory').click()
+    await page.locator('.v104PlanCard').click()
 
     const perfRow = page.locator('.v103Signals > div', { hasText: 'PERFORMANCES' })
     await expect(perfRow.locator('b')).toHaveText('+5%')

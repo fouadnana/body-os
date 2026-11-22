@@ -30,7 +30,7 @@ test.describe('Layout', () => {
     // Every sheet in the app shares the .v9SheetBack wrapper, so one shared
     // animation covers all of them without touching each screen.
     await page.goto('/')
-    await page.locator('button', { hasText: 'ACTIVITÉ' }).click()
+    await page.locator('button[aria-label="Modifier mon programme"]').click()
     await expect(page.locator('.v9SheetBack')).toHaveCSS('animation-name', 'v9Fade')
     await expect(page.locator('.v9SheetBack > *').first()).toHaveCSS('animation-name', 'v9PanelUp')
   })

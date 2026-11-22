@@ -5,9 +5,30 @@ import type { LibraryEntry, Screen, SessionGroup, SetDraft } from '../types'
 import { exerciseLibrary, libraryEquipments, sessionGroups } from '../data'
 import { EXERCISE_FAVORITES_KEY, readJSON, readWorkoutHistory, WORKOUT_LOG_KEY, writeJSON } from '../storage'
 import { fmtHistoryDate, suggestProgression, thumbFallback } from '../utils'
-import { Toast } from '../components/Shared'
+import { Icon, Toast } from '../components/Shared'
 
 const favoriteId=(e:{group:SessionGroup,name:string})=>`${e.group}::${e.name}`
+
+// Mini-silhouette anatomique générique : un même bonhomme, avec la zone
+// musculaire du groupe mise en évidence — schématique (pas une photo), dans
+// le même esprit que les illustrations anatomy-*.svg déjà utilisées ailleurs.
+const MUSCLE_HIGHLIGHT:Record<SessionGroup,string>={
+ Pectoraux:'M20 24h20v10H20Z',
+ Dos:'M22 22h16v14H22Z',
+ Épaules:'M13 21a4 4 0 1 1 8 0 4 4 0 0 1-8 0ZM39 21a4 4 0 1 1 8 0 4 4 0 0 1-8 0Z',
+ Jambes:'M20 48h8v26h-8ZM32 48h8v26h-8Z',
+ Bras:'M12 22h7v20h-7ZM41 22h7v20h-7Z',
+ 'L5-S1':'M22 38h16v10H22Z',
+}
+function MuscleIcon({group}:{group:SessionGroup}){
+ return <svg width="34" height="40" viewBox="0 0 60 80" aria-hidden="true">
+  <circle cx="30" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="2" opacity=".5"/>
+  <path d="M20 20h20v28H20Z" fill="none" stroke="currentColor" strokeWidth="2" opacity=".5"/>
+  <path d="M20 48h8v26h-8ZM32 48h8v26h-8Z" fill="none" stroke="currentColor" strokeWidth="2" opacity=".5"/>
+  <path d="M12 22h7v20h-7ZM41 22h7v20h-7Z" fill="none" stroke="currentColor" strokeWidth="2" opacity=".5"/>
+  <path d={MUSCLE_HIGHLIGHT[group]} fill="var(--accent2)" opacity=".85"/>
+ </svg>
+}
 
 function FicheExercice({entry,isFavorite,onToggleFavorite,close}:{entry:LibraryEntry,isFavorite:boolean,onToggleFavorite:()=>void,close:()=>void}){
  const [tab,setTab]=useState<'infos'|'muscles'|'historique'>('infos')
@@ -103,15 +124,26 @@ export function Bibliotheque({setScreen}:{setScreen:(s:Screen)=>void}){
  )
  return <main className="v9Page" aria-label="Bibliothèque d'exercices">
   <header className="v9TitleBar"><button onClick={()=>setScreen('plus')}>‹</button><div><b>BIBLIOTHÈQUE</b><small>{exerciseLibrary.length} exercices</small></div><span></span></header>
-  <div className="v9Ask v9LibSearch"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Rechercher un exercice, un muscle, un matériel…" aria-label="Rechercher un exercice"/></div>
-  <div className="v94MuscleTabs v9LibTabs"><button className={group==='Tous'?'active':''} onClick={()=>setGroup('Tous')}><small>Tous</small></button>{sessionGroups.map(g=><button key={g} className={g===group?'active':''} onClick={()=>setGroup(g)}><span>{g==='Pectoraux'?'♜':g==='Dos'?'♙':g==='Épaules'?'✣':g==='Jambes'?'♧':g==='Bras'?'◉':'⚕'}</span><small>{g}</small></button>)}</div>
+  <div className="v9Ask v9LibSearch"><Icon name="search" size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Rechercher un exercice, un muscle…" aria-label="Rechercher un exercice"/></div>
+  <div className="v107LibTabs">
+   <button className={group==='Tous'?'active':''} onClick={()=>setGroup('Tous')}>Tous</button>
+   {sessionGroups.map(g=><button key={g} className={g===group?'active':''} onClick={()=>setGroup(g)}>{g}</button>)}
+  </div>
+
+  {group==='Tous'&&query===''&&<section className="v107Explore">
+   <header><b>EXPLORER PAR MUSCLE</b></header>
+   <div className="v107ExploreGrid">
+    {sessionGroups.map(g=><button key={g} onClick={()=>setGroup(g)}><MuscleIcon group={g}/><small>{g}</small></button>)}
+   </div>
+  </section>}
+
   <div className="v9Segments v9LibEquip"><select value={equipment} onChange={e=>setEquipment(e.target.value)} aria-label="Filtrer par matériel"><option value="Tous">Tout matériel</option>{libraryEquipments.map(eq=><option key={eq} value={eq}>{eq}</option>)}</select></div>
   <div className="v9LibToolbar">
-   <button className={`v9LibFavFilter${favoritesOnly?' active':''}`} onClick={()=>setFavoritesOnly(f=>!f)} aria-pressed={favoritesOnly}>★ FAVORIS</button>
+   <button className={`v9LibFavFilter${favoritesOnly?' active':''}`} onClick={()=>setFavoritesOnly(f=>!f)} aria-pressed={favoritesOnly}><Icon name="star" size={13} filled={favoritesOnly}/> FAVORIS</button>
    <span className="v9LibCount">{results.length} résultat{results.length>1?'s':''}</span>
    <div className="v9LibViewToggle">
-    <button className={view==='list'?'active':''} onClick={()=>setView('list')} aria-label="Vue liste">☰</button>
-    <button className={view==='grid'?'active':''} onClick={()=>setView('grid')} aria-label="Vue grille">⊞</button>
+    <button className={view==='list'?'active':''} onClick={()=>setView('list')} aria-label="Vue liste"><Icon name="list" size={15}/></button>
+    <button className={view==='grid'?'active':''} onClick={()=>setView('grid')} aria-label="Vue grille"><Icon name="grid" size={15}/></button>
    </div>
   </div>
   {view==='list'

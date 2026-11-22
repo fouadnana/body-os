@@ -2,32 +2,36 @@ import { test, expect } from '@playwright/test'
 import { collectRealErrors, goNav } from './helpers'
 
 test.describe('Today', () => {
-  test('loads with KPIs, bottom nav, and no console errors', async ({ page }) => {
+  test('loads with the week strip, calorie/macro dashboard, bottom nav, and no console errors', async ({ page }) => {
     const errors = collectRealErrors(page)
     await page.goto('/')
     await expect(page.locator('.v104Today')).toBeVisible()
     await expect(page.locator('.v9Bottom button')).toHaveCount(5)
-    await expect(page.locator('.v104Kpis > button')).toHaveCount(4)
+    await expect(page.locator('.v107Week > div')).toHaveCount(7)
+    await expect(page.locator('.v107Dash .v9MacroRing')).toBeVisible()
     expect(errors).toEqual([])
   })
 
-  test('quick log sheet opens and closes', async ({ page }) => {
+  test('quick log sheet opens and closes from Progrès', async ({ page }) => {
     await page.goto('/')
-    await page.locator('button', { hasText: 'ACTIVITÉ' }).click()
+    await page.locator('.v9Bottom button', { hasText: 'Progrès' }).click()
+    await page.locator('.v107WeightCard').click()
     await expect(page.locator('.v9SheetBack')).toBeVisible()
     await page.locator('.v9SheetBack button', { hasText: /×|‹/ }).first().click()
     await expect(page.locator('.v9SheetBack')).toHaveCount(0)
   })
 
-  test('Adaptive Sèche card navigates to the adaptive screen', async ({ page }) => {
+  test('Plan actuel card navigates to the adaptive screen', async ({ page }) => {
     await page.goto('/')
-    await page.locator('.v104AdaptiveCard').click()
+    await page.locator('.v104PlanCard').click()
     await expect(page.locator('.v103Adaptive')).toBeVisible()
   })
 
-  test('Entraînement card opens the workout screen for today\'s plan', async ({ page }) => {
+  test('Prochaine séance card opens the workout screen for today\'s plan', async ({ page }) => {
     await page.goto('/')
-    await page.locator('.v104Train').click()
+    const planText = await page.locator('.v104NextSession b').textContent()
+    test.skip(planText === 'Repos' || planText === 'Cardio', 'today is Repos/Cardio in the default schedule — nothing to assert here')
+    await page.locator('.v104NextSession').click()
     await expect(page.locator('.v982SessionHeading')).toBeVisible()
   })
 

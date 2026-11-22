@@ -13,7 +13,7 @@ test.describe('Bibliothèque d\'exercices (Phase 3)', () => {
     // real button count, so the last tab wrapped onto an earlier tab's exact
     // position.
     await openLibrary(page)
-    const rects = await page.locator('.v9LibTabs button').evaluateAll((els) =>
+    const rects = await page.locator('.v107LibTabs button').evaluateAll((els) =>
       els.map((el) => {
         const r = el.getBoundingClientRect()
         return { left: Math.round(r.left), right: Math.round(r.right), text: el.textContent }
@@ -32,7 +32,7 @@ test.describe('Bibliothèque d\'exercices (Phase 3)', () => {
     const errors = collectRealErrors(page)
     await openLibrary(page)
     await page.locator('input[aria-label="Rechercher un exercice"]').fill('dévelop')
-    await page.locator('.v9LibTabs button', { hasText: 'Jambes' }).click()
+    await page.locator('.v107LibTabs button', { hasText: 'Jambes' }).click()
     await page.locator('input[aria-label="Rechercher un exercice"]').fill('')
     await page.locator('select[aria-label="Filtrer par matériel"]').selectOption('Machine')
     await page.locator('.v9LibList button').first().click()
@@ -63,7 +63,7 @@ test.describe('Bibliothèque d\'exercices (Phase 3)', () => {
 
   test('filtering by muscle-group tab narrows the list to that group only', async ({ page }) => {
     await openLibrary(page)
-    await page.locator('.v9LibTabs button', { hasText: 'Dos' }).click()
+    await page.locator('.v107LibTabs button', { hasText: 'Dos' }).click()
     await expect(page.locator('.v9LibList button')).toHaveCount(7)
     const texts = await page.locator('.v9LibList button small').allTextContents()
     expect(texts.every(t => t === 'Dos')).toBe(true)
@@ -80,7 +80,7 @@ test.describe('Bibliothèque d\'exercices (Phase 3)', () => {
 
   test('combining search + group filter with no match shows the empty state', async ({ page }) => {
     await openLibrary(page)
-    await page.locator('.v9LibTabs button', { hasText: 'Bras' }).click()
+    await page.locator('.v107LibTabs button', { hasText: 'Bras' }).click()
     await page.locator('input[aria-label="Rechercher un exercice"]').fill('squat')
     await expect(page.locator('.v9LibList button')).toHaveCount(0)
     await expect(page.locator('.v9LibEmpty')).toBeVisible()
@@ -133,12 +133,12 @@ test.describe('Bibliothèque d\'exercices (Phase 3)', () => {
     await expect(page.locator('.v9LibGrid')).toHaveCount(0)
     const listCount = await page.locator('.v9LibList button').count()
 
-    await page.locator('.v9LibViewToggle button', { hasText: '⊞' }).click()
+    await page.locator('button[aria-label="Vue grille"]').click()
     await expect(page.locator('.v9LibGrid')).toBeVisible()
     await expect(page.locator('.v9LibList')).toHaveCount(0)
     await expect(page.locator('.v9LibGrid button')).toHaveCount(listCount)
 
-    await page.locator('.v9LibViewToggle button', { hasText: '☰' }).click()
+    await page.locator('button[aria-label="Vue liste"]').click()
     await expect(page.locator('.v9LibList')).toBeVisible()
   })
 

@@ -5,7 +5,35 @@ import type { DayPlan, Screen } from '../types'
 import { WEEKDAYS } from '../data'
 import { readTemplates } from '../storage'
 
-export const Icon=({children}:{children:string})=><span className="v9Icon">{children}</span>
+// Jeu d'icônes SVG partagé (remplace les anciens glyphes Unicode ◇ ♜ ✣ ♧
+// utilisés comme icônes de substitution) — traits `currentColor`, cohérent
+// avec le style de la maquette V3.
+export type IconName='home'|'dumbbell'|'fork'|'chart'|'user'|'search'|'star'|'chevronLeft'|'chevronRight'|'play'|'settings'|'bell'|'plus'|'grid'|'list'|'check'
+const ICON_PATHS:Record<IconName,string>={
+ home:'M12 3.5 4 9.5V20h5v-6h6v6h5V9.5Z',
+ dumbbell:'M4 10v4M2 9v6M7 7v10M17 7v10M22 9v6M20 10v4M9 12h6',
+ fork:'M8 2v8a2 2 0 0 1-4 0V2M6 10v12M14 2c-2 0-3 2-3 5s1 5 3 5v10',
+ chart:'M4 20V10M11 20V4M18 20v-7',
+ user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c0-4 3.6-7 8-7s8 3 8 7',
+ search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM21 21l-4.3-4.3',
+ star:'M12 3.3 14.6 9l6.2.6-4.7 4.1 1.4 6.1L12 16.9l-5.5 2.9 1.4-6.1-4.7-4.1L9.4 9Z',
+ chevronLeft:'M15 4 7 12l8 8',
+ chevronRight:'M9 4l8 8-8 8',
+ play:'M8 5.5v13l11-6.5Z',
+ settings:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM19.4 13.5a7.6 7.6 0 0 0 .07-1.5 7.6 7.6 0 0 0-.07-1.5l2-1.6-2-3.5-2.4 1a7.7 7.7 0 0 0-2.6-1.5L14 2h-4l-.4 2.4a7.7 7.7 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.6A7.6 7.6 0 0 0 4.5 12c0 .5.03 1 .1 1.5l-2 1.6 2 3.5 2.4-1a7.7 7.7 0 0 0 2.6 1.5L10 22h4l.4-2.4a7.7 7.7 0 0 0 2.6-1.5l2.4 1 2-3.5Z',
+ bell:'M12 3a5 5 0 0 0-5 5v3.5L5 15h14l-2-3.5V8a5 5 0 0 0-5-5ZM9.5 19a2.5 2.5 0 0 0 5 0',
+ plus:'M12 5v14M5 12h14',
+ grid:'M4 4h7v7H4ZM13 4h7v7h-7ZM4 13h7v7H4ZM13 13h7v7h-7Z',
+ list:'M4 6h16M4 12h16M4 18h16',
+ check:'M4 12.5 9.5 18 20 6',
+}
+const ALWAYS_FILLED:Partial<Record<IconName,true>>={play:true,home:true}
+export function Icon({name,size=20,filled}:{name:IconName,size?:number,filled?:boolean}){
+ const useFill=ALWAYS_FILLED[name]||(name==='star'&&filled)
+ return <svg className="v9Icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <path d={ICON_PATHS[name]} fill={useFill?'currentColor':'none'}/>
+ </svg>
+}
 
 export function Toast({text}:{text:string}){ return <div className="v93Toast">{text}</div> }
 export function InfoSheet({title,children,close}:{title:string,children:any,close:()=>void}){
@@ -23,8 +51,8 @@ export function OptionsSheet({title,options,close}:{title:string,options:{label:
 }
 
 export function BottomNav({screen,setScreen}:{screen:Screen,setScreen:(s:Screen)=>void}){
- const items:[Screen,string,string][]=[['today','◇','Today'],['workout','✣','Séance'],['nutrition','♜','Nutrition'],['progress','▥','Progrès'],['plus','☰','Plus']]
- return <nav className="v9Bottom">{items.map(([id,ic,l])=><button key={id} className={screen===id?'active':''} onClick={()=>setScreen(id)}><Icon>{ic}</Icon><small>{l}</small></button>)}</nav>
+ const items:[Screen,IconName,string][]=[['today','home','Today'],['workout','dumbbell','Séance'],['nutrition','fork','Nutrition'],['progress','chart','Progrès'],['plus','user','Plus']]
+ return <nav className="v9Bottom">{items.map(([id,ic,l])=><button key={id} className={screen===id?'active':''} onClick={()=>setScreen(id)}><Icon name={ic}/><small>{l}</small></button>)}</nav>
 }
 
 export function ProgramSheet({schedule,close,onSave}:{schedule:DayPlan[],close:()=>void,onSave:(s:DayPlan[])=>void}){

@@ -2,13 +2,13 @@
 // corporelles). Extrait de V9App.tsx (Phase 6).
 import { useMemo, useState } from 'react'
 import type { DailyEntry, DayPlan, Meal, MuscleGroup, Screen } from '../types'
-import { DEFAULT_NUTRITION_SETTINGS, estimateTemplateMinutes, meals, muscleGroups, readSchedule } from '../data'
+import { DEFAULT_NUTRITION_SETTINGS, WEEKDAYS, estimateTemplateMinutes, meals, muscleGroups, resolveTemplateExercises, readSchedule } from '../data'
 import {
  NUTRITION_MEALS_KEY, NUTRITION_SETTINGS_KEY, SCHEDULE_KEY,
- readDailyLog, readJSON, readTemplates, readWorkoutHistory, upsertDailyEntry, writeJSON,
+ readDailyLog, readJSON, readTemplates, readWorkoutHistory, writeJSON,
 } from '../storage'
-import { computeWeekNumber, fmt1, fmtDelta, isRappelDay, mondayIndex } from '../utils'
-import { BottomNav, InfoSheet, ProgramSheet } from '../components/Shared'
+import { computeWeekNumber, isRappelDay, mondayIndex } from '../utils'
+import { BottomNav, Icon, InfoSheet, ProgramSheet } from '../components/Shared'
 
 export function QuickLogSheet({latest,close,onSave}:{latest:DailyEntry|undefined,close:()=>void,onSave:(patch:Partial<DailyEntry>)=>void}){
  const [weight,setWeight]=useState(latest?.weight!=null?String(latest.weight):'')
@@ -51,10 +51,14 @@ export function MeasurementsSheet({latestByMuscle,close,onSave}:{latestByMuscle:
  </section></div>
 }
 
+const weekDatesFromMonday=():string[]=>{
+ const d=new Date(); d.setDate(d.getDate()-mondayIndex(d))
+ return Array.from({length:7},(_,i)=>{const x=new Date(d); x.setDate(d.getDate()+i); return x.toISOString().slice(0,10)})
+}
+
 export function Today({setScreen}:{setScreen:(s:Screen)=>void}){
- const [log,setLog]=useState<DailyEntry[]>(()=>readDailyLog())
+ const [log]=useState<DailyEntry[]>(()=>readDailyLog())
  const [schedule,setSchedule]=useState<DayPlan[]>(()=>readSchedule())
- const [logOpen,setLogOpen]=useState(false)
  const [programOpen,setProgramOpen]=useState(false)
  const [cardioOpen,setCardioOpen]=useState(false)
  const nutrition=useMemo(()=>({
@@ -63,15 +67,15 @@ export function Today({setScreen}:{setScreen:(s:Screen)=>void}){
  }),[])
  const consumedKcal=nutrition.meals.reduce((s,m)=>s+m.kcal,0)
  const consumedProtein=Math.round(nutrition.meals.reduce((s,m)=>s+m.protein,0))
- const latest=log.at(-1); const previous=log.at(-2)
- const weightDelta=latest?.weight!=null?fmtDelta(latest.weight,previous?.weight,'kg'):null
- const waistDelta=latest?.waist!=null?fmtDelta(latest.waist,previous?.waist,'cm'):null
+ const consumedCarbs=Math.round(nutrition.meals.reduce((s,m)=>s+m.carbs,0))
+ const consumedFat=Math.round(nutrition.meals.reduce((s,m)=>s+m.fat,0))
+ const latest=log.at(-1)
  const plan=schedule[mondayIndex()]
  const planIsRappel=isRappelDay(schedule,mondayIndex())
  const planTemplate=plan==='Repos'||plan==='Cardio'?undefined:readTemplates().find(t=>t.id===plan)
  const planLabel=plan==='Repos'||plan==='Cardio'?plan:planTemplate?.name??'Séance'
  const planMinutes=planTemplate?estimateTemplateMinutes(planTemplate):null
- const saveLog=(patch:Partial<DailyEntry>)=>setLog(upsertDailyEntry(patch))
+ const planThumb=planTemplate?resolveTemplateExercises(planTemplate)[0]?.img:undefined
  const saveSchedule=(s:DayPlan[])=>{writeJSON(SCHEDULE_KEY,s);setSchedule(s)}
  const weekNumber=computeWeekNumber(log,readWorkoutHistory())
  const recoveryPct=latest?.recovery!=null?Math.round((latest.recovery-1)/4*100):null
@@ -79,49 +83,52 @@ export function Today({setScreen}:{setScreen:(s:Screen)=>void}){
  const rateDirection=nutrition.settings.weeklyRate<0?'Déficit':nutrition.settings.weeklyRate>0?'Surplus':'Maintenance'
  const rateIntensity=rateMagnitude<.3?'léger':rateMagnitude<.7?'modéré':'marqué'
  const planGoalLabel=nutrition.settings.weeklyRate===0?rateDirection:`${rateDirection} ${rateIntensity}`
+ const weekDates=useMemo(weekDatesFromMonday,[])
+ const doneDates=useMemo(()=>new Set(readWorkoutHistory().map(h=>h.date)),[])
+ const todayIdx=mondayIndex()
  return <main className="v104Today" aria-label="BODY OS Today">
    <header className="v104Top">
-    <div className="v104Brand"><i></i><span><b>BODY OS</b><small>TON CORPS. TON SYSTÈME.</small></span></div>
-    <button aria-label="Modifier mon programme" onClick={()=>setProgramOpen(true)}>⚙</button>
+    <div className="v104Brand"><i></i><span><b>BODY OS</b></span></div>
+    <button aria-label="Modifier mon programme" onClick={()=>setProgramOpen(true)}><Icon name="settings"/></button>
    </header>
 
-   <section className="v104Hero">
-    <div className="v104Mode"><b>{nutrition.settings.goal} <i></i></b><small>{log.length} mesure{log.length>1?'s':''} enregistrée{log.length>1?'s':''}</small></div>
-    <div className="v104HeroArt"><img src="/body-os/v9-progress-athlete.png" alt="Athlète BODY OS"/></div>
-    <button className="v104Metric v104Weight" onClick={()=>setLogOpen(true)}><small>POIDS</small><b>{latest?.weight!=null?fmt1(latest.weight):'—'} <em>kg</em></b>{weightDelta&&<strong>{weightDelta}</strong>}<span>{latest?.weight!=null?'toucher pour mettre à jour':'ajouter une mesure'}</span></button>
-    <button className="v104Metric v104Waist" onClick={()=>setLogOpen(true)}><small>TOUR DE TAILLE</small><b>{latest?.waist!=null?latest.waist:'—'} <em>cm</em></b>{waistDelta&&<strong>{waistDelta}</strong>}<span>{latest?.waist!=null?'toucher pour mettre à jour':'ajouter une mesure'}</span></button>
-    <button className="v104Trajectory" onClick={()=>setScreen('adaptive')}><span>TRAJECTOIRE</span><i></i><b>{previous&&latest&&latest.weight!=null&&previous.weight!=null?(latest.weight<=previous.weight?'OPTIMALE':'À SURVEILLER'):'EN ATTENTE'}</b><strong>›</strong></button>
+   <section className="v107Greeting">
+    <b>Bonjour Fouad 👋</b>
+    <small>Prêt à t'entraîner ?</small>
+   </section>
+
+   <div className="v107Week">
+    {WEEKDAYS.map((w,i)=><div key={w} className={`${i===todayIdx?'today':''} ${doneDates.has(weekDates[i])?'done':''}`}>
+     <small>{w.slice(0,1)}</small>
+     <span>{doneDates.has(weekDates[i])?<Icon name="check" size={11}/>:null}</span>
+    </div>)}
+   </div>
+
+   <section className="v107Dash">
+    <div className="v9MacroRing v107Ring"><b>{consumedKcal.toLocaleString('fr-FR')}</b><small>/ {nutrition.settings.calories.toLocaleString('fr-FR')} kcal</small></div>
+    <div className="v107Macros">
+     <p><i/><span>PROTÉINES</span><b>{consumedProtein} / {nutrition.settings.protein} g</b></p>
+     <p><i/><span>GLUCIDES</span><b>{consumedCarbs} / {nutrition.settings.carbs} g</b></p>
+     <p><i/><span>LIPIDES</span><b>{consumedFat} / {nutrition.settings.fat} g</b></p>
+    </div>
    </section>
 
    <section className="v104StatsRow">
-    <button onClick={()=>setLogOpen(true)}><small>PAS</small><b>{latest?.steps!=null?latest.steps.toLocaleString('fr-FR'):'—'}</b></button>
+    <button onClick={()=>setScreen('progress')}><small>PAS</small><b>{latest?.steps!=null?latest.steps.toLocaleString('fr-FR'):'—'}</b></button>
     <button onClick={()=>setScreen('adaptive')}><small>SOMMEIL</small><b>{latest?.sleep!=null?`${latest.sleep}/5`:'—'}</b></button>
     <button onClick={()=>setScreen('adaptive')}><small>RÉCUP</small><b>{recoveryPct!=null?`${recoveryPct}%`:'—'}</b></button>
    </section>
 
    <button className="v104PlanCard" onClick={()=>setScreen('adaptive')}>
-    <div><small>PLAN ACTUEL</small><b>Adaptive Sèche</b><span>Semaine {weekNumber} · {planGoalLabel}</span></div>
+    <div><small>PLAN ACTUEL</small><b>Adaptive {nutrition.settings.goal}</b><span>Semaine {weekNumber} · {planGoalLabel}</span></div>
    </button>
    <button className="v104NextSession" onClick={()=>plan==='Cardio'?setCardioOpen(true):setScreen('workout')}>
-    <span><small>PROCHAINE SÉANCE</small><b>{planLabel}{planMinutes!=null&&<em> · ~{planMinutes} min</em>}</b></span><strong>▶</strong>
-   </button>
-
-   <section className="v104TodayBlock">
-    <h2>AUJOURD'HUI</h2>
-    <div className="v104Kpis">
-     <button onClick={()=>setScreen('nutrition')}><i className="fire">♨</i><small>CALORIES</small><b>{consumedKcal}</b><span>sur {nutrition.settings.calories} kcal</span></button>
-     <button onClick={()=>setScreen('nutrition')}><i className="protein">◯</i><small>PROTÉINES</small><b>{consumedProtein}</b><span>g sur {nutrition.settings.protein} g</span></button>
-     <button className="v104Train" onClick={()=>plan==='Cardio'?setCardioOpen(true):setScreen('workout')}><i className="train">✣</i><small>ENTRAÎNEMENT</small><b>{planLabel}</b>{planIsRappel&&<span className="v104Rappel">RAPPEL</span>}</button>
-     <button onClick={()=>setLogOpen(true)}><i className="steps">♧</i><small>ACTIVITÉ</small><b>{latest?.steps!=null?latest.steps.toLocaleString('fr-FR'):'—'}</b><span>pas</span></button>
-    </div>
-   </section>
-
-   <button className="v104AdaptiveCard" onClick={()=>setScreen('adaptive')}>
-    <span className="brain">✦</span><span><b>Adaptive Sèche</b><small>Analyse de ta progression</small></span><strong>›</strong>
+    <span className="v107NextThumb">{planThumb?<img src={planThumb} alt=""/>:<Icon name="dumbbell"/>}</span>
+    <span className="v107NextText"><small>PROCHAINE SÉANCE</small><b>{planLabel}{planMinutes!=null&&<em> · ~{planMinutes} min</em>}</b>{planIsRappel&&<em className="v104Rappel">RAPPEL</em>}</span>
+    <strong><Icon name="play" size={16}/></strong>
    </button>
 
    <BottomNav screen="today" setScreen={setScreen}/>
-   {logOpen&&<QuickLogSheet latest={latest} close={()=>setLogOpen(false)} onSave={saveLog}/>}
    {programOpen&&<ProgramSheet schedule={schedule} close={()=>setProgramOpen(false)} onSave={saveSchedule}/>}
    {cardioOpen&&<InfoSheet title="CARDIO DU JOUR" close={()=>setCardioOpen(false)}>
     <div className="v103Why">
