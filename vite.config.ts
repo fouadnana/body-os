@@ -12,7 +12,7 @@ export default defineConfig({
       includeAssets:['apple-touch-icon.png'],
       workbox:{
         cleanupOutdatedCaches:true,clientsClaim:true,skipWaiting:true,
-        globPatterns:['**/*.{js,css,html,woff2,svg}', '!*.svg']
+        globPatterns:['**/*.{js,css,html,woff2,svg}']
       },
       manifest:{
         name:'BODY OS — AI CUT',

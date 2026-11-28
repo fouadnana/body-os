@@ -106,7 +106,7 @@ export function Today({setScreen}:{setScreen:(s:Screen)=>void}){
       const done=doneDates.has(weekDates[i])
       const date=Number(weekDates[i].slice(-2))
       return <div key={day} className={done?'done':undefined} aria-current={i===todayIdx?'date':undefined}
-       aria-label={`${day} ${date}${done?', séance terminée':''}`}>
+       aria-label={`${day} ${date}${done?', activité enregistrée':''}`}>
        <small>{day.slice(0,1)}</small>
        <span>{date}</span>
        <i>{done&&<Icon name="check" size={10}/>}</i>
@@ -116,7 +116,7 @@ export function Today({setScreen}:{setScreen:(s:Screen)=>void}){
 
     <section className="v107Dash performanceSurface" aria-labelledby="today-nutrition">
      <h2 id="today-nutrition">Nutrition planifiée</h2>
-     <CalorieRing value={plannedKcal} target={nutrition.settings.calories}/>
+     <CalorieRing className="v9MacroRing" value={plannedKcal} target={nutrition.settings.calories}/>
      <div className="v107Macros">
       <MacroBar label="Protéines" value={plannedProtein} target={nutrition.settings.protein} tone="cyan"/>
       <MacroBar label="Glucides" value={plannedCarbs} target={nutrition.settings.carbs} tone="violet"/>
@@ -124,10 +124,10 @@ export function Today({setScreen}:{setScreen:(s:Screen)=>void}){
      </div>
     </section>
 
-    <section className="v104StatsRow" aria-label="Indicateurs de récupération">
+    <section className="v104StatsRow" aria-label="Derniers indicateurs enregistrés">
      <MetricTile label="Pas" value={latest?.steps?.toLocaleString('fr-FR')??'—'} icon={<Icon name="steps" size={17}/>} onClick={()=>setScreen('progress')}/>
-     <MetricTile label="Sommeil" value={latest?.sleep!=null?`${latest.sleep}/5`:'—'} icon={<Icon name="moon" size={17}/>} onClick={()=>setScreen('adaptive')}/>
-     <MetricTile label="Récupération" value={recoveryPct!=null?`${recoveryPct}%`:'—'} icon={<Icon name="pulse" size={17}/>} onClick={()=>setScreen('adaptive')}/>
+     <MetricTile label="Sommeil" tone="violet" value={latest?.sleep!=null?`${latest.sleep}/5`:'—'} icon={<Icon name="moon" size={17}/>} onClick={()=>setScreen('adaptive')}/>
+     <MetricTile label="Récupération" tone="blue" value={recoveryPct!=null?`${recoveryPct}%`:'—'} icon={<Icon name="pulse" size={17}/>} onClick={()=>setScreen('adaptive')}/>
     </section>
 
     <button className="v104PlanCard performanceSurface" onClick={()=>setScreen('adaptive')}>
