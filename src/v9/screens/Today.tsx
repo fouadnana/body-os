@@ -96,7 +96,7 @@ export function Today({setScreen}:{setScreen:(s:Screen)=>void}){
    </header>
 
    <section className="v107Greeting">
-    <h1>Bonjour Fouad</h1>
+    <h1>Bonjour Fouad <span aria-hidden="true">👋</span></h1>
     <small>Prêt à t'entraîner ?</small>
    </section>
 
@@ -107,36 +107,34 @@ export function Today({setScreen}:{setScreen:(s:Screen)=>void}){
       const date=Number(weekDates[i].slice(-2))
       return <div key={day} className={done?'done':undefined} aria-current={i===todayIdx?'date':undefined}
        aria-label={`${day} ${date}${done?', activité enregistrée':''}`}>
-       <small>{day.slice(0,1)}</small>
-       <span>{date}</span>
-       <i>{done&&<Icon name="check" size={10}/>}</i>
+       <small aria-hidden="true">{day.slice(0,3)}</small>
+       <i aria-hidden="true">{i===todayIdx?'Auj.':done&&<Icon name="check" size={12}/>}</i>
       </div>
      })}
     </div>
 
-    <section className="v107Dash performanceSurface" aria-labelledby="today-nutrition">
+    <section className="v107Dash" aria-labelledby="today-nutrition">
      <h2 id="today-nutrition">Nutrition planifiée</h2>
      <CalorieRing className="v9MacroRing" value={plannedKcal} target={nutrition.settings.calories}/>
      <div className="v107Macros">
-      <MacroBar label="Protéines" value={plannedProtein} target={nutrition.settings.protein} tone="cyan"/>
-      <MacroBar label="Glucides" value={plannedCarbs} target={nutrition.settings.carbs} tone="violet"/>
-      <MacroBar label="Lipides" value={plannedFat} target={nutrition.settings.fat} tone="blue"/>
+      <MacroBar label="Protéines" value={plannedProtein} target={nutrition.settings.protein} tone="cyan" symbol="protein"/>
+      <MacroBar label="Glucides" value={plannedCarbs} target={nutrition.settings.carbs} tone="gold" symbol="carbs"/>
+      <MacroBar label="Lipides" value={plannedFat} target={nutrition.settings.fat} tone="violet" symbol="fat"/>
      </div>
     </section>
 
     <section className="v104StatsRow" aria-label="Derniers indicateurs enregistrés">
-     <MetricTile label="Pas" value={latest?.steps?.toLocaleString('fr-FR')??'—'} icon={<Icon name="steps" size={17}/>} onClick={()=>setScreen('progress')}/>
-     <MetricTile label="Sommeil" tone="violet" value={latest?.sleep!=null?`${latest.sleep}/5`:'—'} icon={<Icon name="moon" size={17}/>} onClick={()=>setScreen('adaptive')}/>
-     <MetricTile label="Récupération" tone="blue" value={recoveryPct!=null?`${recoveryPct}%`:'—'} icon={<Icon name="pulse" size={17}/>} onClick={()=>setScreen('adaptive')}/>
+     <MetricTile label="Pas" value={latest?.steps?.toLocaleString('fr-FR')??'—'} icon={<Icon name="steps" size={19}/>} onClick={()=>setScreen('progress')}/>
+     <MetricTile label="Sommeil" tone="violet" value={latest?.sleep!=null?`${latest.sleep}/5`:'—'} icon={<Icon name="bed" size={19}/>} onClick={()=>setScreen('adaptive')}/>
+     <MetricTile label="Récupération" tone="blue" value={recoveryPct!=null?`${recoveryPct}%`:'—'} icon={<Icon name="heart" size={19}/>} onClick={()=>setScreen('adaptive')}/>
     </section>
 
     <button className="v104PlanCard performanceSurface" onClick={()=>setScreen('adaptive')}>
-     <div><small>Plan actuel</small><b>Adaptive {nutrition.settings.goal}</b><span>Semaine {weekNumber} · {planGoalLabel}</span></div>
-     <Icon name="chevronRight" size={16}/>
+     <div><small><Icon name="trend" size={14}/>Plan actuel</small><b>Adaptive {nutrition.settings.goal}</b><span>Semaine {weekNumber} · {planGoalLabel}</span></div>
     </button>
     <button className="v104NextSession performanceSurface" onClick={()=>plan==='Cardio'?setCardioOpen(true):setScreen('workout')}>
      <span className="v107NextThumb"><Icon name="dumbbell" size={23}/></span>
-     <span className="v107NextText"><small>Prochaine séance</small><b>{planLabel}{planMinutes!=null&&<em> · ~{planMinutes} min</em>}</b>{planIsRappel&&<em className="v104Rappel">RAPPEL</em>}</span>
+     <span className="v107NextText"><b>Prochaine séance</b><small>{planLabel}{planMinutes!=null&&<em> · ~{planMinutes} min</em>}</small>{planIsRappel&&<em className="v104Rappel">RAPPEL</em>}</span>
      <strong><Icon name="play" size={18}/></strong>
     </button>
    </div>

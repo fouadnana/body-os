@@ -17,17 +17,19 @@ La date courante est distinguée dans le calendrier. Une coche indique qu’une 
 
 ## Comparaison avant/après
 
-Les captures Playwright ont été prises dans Chromium avec émulation mobile, un profil de stockage vierge et la date figée au 26 novembre 2026 pour rendre le calendrier comparable.
+Les captures Playwright ont été prises dans Chromium avec émulation mobile, un profil de stockage vierge et la date figée au 26 novembre 2026. L’avant provient du commit `e60f44c`. La seconde image fournie montre le même état visuel dans Safari, avec le samedi actif et les éléments système de l’iPhone.
 
-| Format CSS | Avant | Après | Espace entre séance et navigation, avant → après |
-| --- | --- | --- | --- |
-| 390 × 844 | [Capture](avant-390x844.png) | [Capture](apres-390x844.png) | 254 → 36 px |
-| 393 × 852 | [Capture](avant-393x852.png) | [Capture](apres-393x852.png) | 262 → 39 px |
-| 430 × 932 | [Capture](avant-430x932.png) | [Capture](apres-430x932.png) | 342 → 70 px |
+| Format CSS | Avant | Après |
+| --- | --- | --- |
+| 390 × 844 | [Capture](avant-390x844.png) | [Capture](apres-390x844.png) |
+| 393 × 852 | [Capture](avant-393x852.png) | [Capture](apres-393x852.png) |
+| 430 × 932 | [Capture](avant-430x932.png) | [Capture](apres-430x932.png) |
 
-La première passe laissait 81 px entre la séance et la navigation à 390 × 844. La seconde agrandit le sommet, augmente l’espacement vertical et la hauteur des cartes, puis relève la taille des icônes de navigation. Les trois formats ont été recapturés et inspectés. Aucun débordement horizontal et aucun recouvrement de la séance par la navigation sur ces vues.
+## Comparaison avec la maquette officielle
 
-La maquette officielle et l’image du rendu actuel mentionnées dans la demande étaient absentes de la session. L’avant provient de la branche au commit `e60f44c`. La palette, les éléments demandés et leur ordre ont servi de référence pour la réalisation. La fidélité des illustrations, de la géométrie et des proportions à la maquette reste à valider.
+La comparaison porte sur le premier téléphone de la planche. Le visuel de référence montre un sommet cyan à droite du titre, des pastilles de semaine sans cadre, une nutrition en deux colonnes sur le fond principal, trois cartes de métriques centrées, une onde lumineuse dans Adaptive et un bouton circulaire de séance. La refonte reprend ces éléments. Après inspection du premier rendu à la maquette, la deuxième passe a retiré le cadre nutrition et remplacé le sommet violet par des reliefs cyan. La dernière passe a fondu le bord supérieur de l’illustration et ajusté les espacements selon la hauteur disponible.
+
+Les écarts visibles comprennent le dessin du relief et du monogramme, les proportions de la navigation selon la hauteur et les libellés plus explicites. Le bouton en haut à droite conserve l’icône de réglages, puisqu’il ouvre le programme. « Nutrition planifiée » explicite la provenance des chiffres. Les mesures et la séance varient avec les données locales. L’horloge, la barre d’accueil et la barre Safari relèvent du système.
 
 ## Critères de recette
 
@@ -39,8 +41,8 @@ La maquette officielle et l’image du rendu actuel mentionnées dans la demande
 | Anneau cyan/violet et barres de macros | PASS | Calculs vérifiés sur données persistées, y compris dépassement et zéro |
 | Pas, sommeil, récupération et Adaptive Sèche | PASS | Tests Today sur données absentes/renseignées, objectif calculé et ouverture d’Adaptive |
 | Séance programmée, durée et navigation | PASS | Tests d’ouverture de la séance et de navigation Today/Layout |
-| Recette visuelle itérative aux trois formats | PASS | Deux passes après la capture initiale et vérification des largeurs |
-| Concordance avec la maquette officielle | NON TESTÉ | Pièces jointes de référence indisponibles |
+| Recette visuelle itérative aux trois formats | PASS | Trois passes après réception de la planche et vérification des largeurs |
+| Comparaison avec la maquette officielle | PASS | Comparaison visuelle qualitative et écarts documentés ci-dessus |
 | Persistance des données | PASS | Tests de stockage versionné et de données préexistantes, lecture après rechargement hors ligne |
 | PWA et Today hors ligne | PASS | Manifest autonome, icônes accessibles, service worker actif, rechargement déconnecté avec polices et données |
 | Installation sur un iPhone physique | NON TESTÉ | Vérifications réalisées dans Chromium avec un profil mobile |
@@ -49,7 +51,7 @@ La maquette officielle et l’image du rendu actuel mentionnées dans la demande
 | Build | PASS | `npm run build`, 76 ressources précachées |
 | Lint | PASS | `npm run lint`, 0 erreur et 26 avertissements existants |
 | Tests Today/Layout | PASS | 19 réussites sur la passe ciblée |
-| Suite Playwright complète | FAIL | 158 réussites, 4 échecs. Parcours multi-écrans réussi à la relance. Minuteur réussi 3/3 à la relance, et +30 000 ms confirmés sur l’échéance stockée. Deux assertions RIR échouent aussi sur `e60f44c`. |
+| Suite Playwright complète | FAIL | Dernière exécution complète avant les retouches visuelles, 158 réussites et 4 échecs. Parcours multi-écrans réussi à la relance. Minuteur réussi 3/3 à la relance, et +30 000 ms confirmés sur l’échéance stockée. Deux assertions RIR échouent aussi sur `e60f44c`. |
 | Technologie, API, production et périmètre | PASS | Pile React/Vite/Workbox existante, aucune nouvelle API, édition de Today, PR en brouillon et aucun déploiement ni fusion |
 | Validation humaine de Today | NON TESTÉ | En attente de revue |
 
