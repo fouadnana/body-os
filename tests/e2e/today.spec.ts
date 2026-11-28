@@ -7,8 +7,8 @@ test.describe('Today', () => {
     await page.goto('/')
     await expect(page.locator('.v104Today')).toBeVisible()
     await expect(page.locator('.v9Bottom button')).toHaveCount(5)
-    await expect(page.locator('.v107Week > div')).toHaveCount(7)
-    await expect(page.locator('.v107Dash .v9MacroRing')).toBeVisible()
+    await expect(page.locator('.v108Week > div')).toHaveCount(7)
+    await expect(page.locator('.v108Ring svg')).toBeVisible()
     expect(errors).toEqual([])
   })
 
@@ -37,19 +37,19 @@ test.describe('Today', () => {
 
   test('PAS/SOMMEIL/RÉCUP row shows an honest empty state with no data, then the real values once logged', async ({ page }) => {
     await page.goto('/')
-    await expect(page.locator('.v104StatsRow button').nth(0).locator('b')).toHaveText('—')
-    await expect(page.locator('.v104StatsRow button').nth(1).locator('b')).toHaveText('—')
-    await expect(page.locator('.v104StatsRow button').nth(2).locator('b')).toHaveText('—')
+    await expect(page.locator('.v108StatsRow button').nth(0).locator('b')).toHaveText('—')
+    await expect(page.locator('.v108StatsRow button').nth(1).locator('b')).toHaveText('—')
+    await expect(page.locator('.v108StatsRow button').nth(2).locator('b')).toHaveText('—')
 
     const today = new Date().toISOString().slice(0, 10)
     await page.evaluate((date) => localStorage.setItem('bodyos.daily.log.v1', JSON.stringify([
       { date, steps: 8420, sleep: 4, recovery: 4 },
     ])), today)
     await page.reload()
-    await expect(page.locator('.v104StatsRow button').nth(0).locator('b')).toHaveText('8 420')
-    await expect(page.locator('.v104StatsRow button').nth(1).locator('b')).toHaveText('4/5')
+    await expect(page.locator('.v108StatsRow button').nth(0).locator('b')).toHaveText('8 420')
+    await expect(page.locator('.v108StatsRow button').nth(1).locator('b')).toHaveText('4/5')
     // recovery 4/5 → (4-1)/4*100 = 75%, same formula as Adaptive Sèche's signal
-    await expect(page.locator('.v104StatsRow button').nth(2).locator('b')).toHaveText('75%')
+    await expect(page.locator('.v108StatsRow button').nth(2).locator('b')).toHaveText('75%')
   })
 
   test('the Plan actuel card shows the real week number and the configured goal direction/intensity', async ({ page }) => {

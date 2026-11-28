@@ -7,7 +7,7 @@ import {
  NUTRITION_MEALS_KEY, NUTRITION_SETTINGS_KEY, SCHEDULE_KEY,
  readDailyLog, readJSON, readTemplates, readWorkoutHistory, writeJSON,
 } from '../storage'
-import { computeWeekNumber, isRappelDay, mondayIndex } from '../utils'
+import { computeWeekNumber, isRappelDay, mondayIndex, thumbFallback } from '../utils'
 import { BottomNav, Icon, InfoSheet, ProgramSheet } from '../components/Shared'
 
 export function QuickLogSheet({latest,close,onSave}:{latest:DailyEntry|undefined,close:()=>void,onSave:(patch:Partial<DailyEntry>)=>void}){
@@ -86,7 +86,13 @@ export function Today({setScreen}:{setScreen:(s:Screen)=>void}){
  const weekDates=useMemo(weekDatesFromMonday,[])
  const doneDates=useMemo(()=>new Set(readWorkoutHistory().map(h=>h.date)),[])
  const todayIdx=mondayIndex()
+ const kcalPct=Math.max(0,Math.min(100,Math.round(consumedKcal/nutrition.settings.calories*100)))
+ const proteinPct=Math.max(0,Math.min(100,Math.round(consumedProtein/nutrition.settings.protein*100)))
+ const carbsPct=Math.max(0,Math.min(100,Math.round(consumedCarbs/nutrition.settings.carbs*100)))
+ const fatPct=Math.max(0,Math.min(100,Math.round(consumedFat/nutrition.settings.fat*100)))
+ const ringCirc=2*Math.PI*42
  return <main className="v104Today" aria-label="BODY OS Today">
+   <div className="v108Mountain" aria-hidden="true"><img src="/body-os/body-os-mountain.svg" alt=""/></div>
    <header className="v104Top">
     <div className="v104Brand"><i></i><span><b>BODY OS</b></span></div>
     <button aria-label="Modifier mon programme" onClick={()=>setProgramOpen(true)}><Icon name="settings"/></button>
@@ -97,35 +103,55 @@ export function Today({setScreen}:{setScreen:(s:Screen)=>void}){
     <small>Prêt à t'entraîner ?</small>
    </section>
 
-   <div className="v107Week">
-    {WEEKDAYS.map((w,i)=><div key={w} className={`${i===todayIdx?'today':''} ${doneDates.has(weekDates[i])?'done':''}`}>
-     <small>{w.slice(0,1)}</small>
-     <span>{doneDates.has(weekDates[i])?<Icon name="check" size={11}/>:null}</span>
-    </div>)}
+   <div className="v108Week">
+    {WEEKDAYS.map((w,i)=>{
+     const done=doneDates.has(weekDates[i])
+     const isToday=i===todayIdx
+     return <div key={w} className={`${isToday?'today':''} ${done?'done':''}`}>
+      <small>{w.slice(0,1)}</small>
+      <span className="v108Dot">{done?<Icon name="check" size={11}/>:isToday?<i className="v108Pulse"/>:null}</span>
+     </div>
+    })}
    </div>
 
-   <section className="v107Dash">
-    <div className="v9MacroRing v107Ring"><b>{consumedKcal.toLocaleString('fr-FR')}</b><small>/ {nutrition.settings.calories.toLocaleString('fr-FR')} kcal</small></div>
-    <div className="v107Macros">
-     <p><i/><span>PROTÉINES</span><b>{consumedProtein} / {nutrition.settings.protein} g</b></p>
-     <p><i/><span>GLUCIDES</span><b>{consumedCarbs} / {nutrition.settings.carbs} g</b></p>
-     <p><i/><span>LIPIDES</span><b>{consumedFat} / {nutrition.settings.fat} g</b></p>
+   <section className="v108Dash">
+    <div className="v108Ring">
+     <svg width="112" height="112" viewBox="0 0 96 96">
+      <circle cx="48" cy="48" r="42" fill="none" stroke="rgba(255,255,255,.07)" strokeWidth="7"/>
+      <circle cx="48" cy="48" r="42" fill="none" stroke="url(#v108RingGrad)" strokeWidth="7" strokeLinecap="round"
+       strokeDasharray={`${ringCirc*kcalPct/100} ${ringCirc}`} transform="rotate(-90 48 48)"/>
+      <defs><linearGradient id="v108RingGrad" x1="0" y1="0" x2="1" y2="1">
+       <stop offset="0" stopColor="#00E5C7"/><stop offset="1" stopColor="#7C3AED"/>
+      </linearGradient></defs>
+     </svg>
+     <div className="v108RingText"><b>{consumedKcal.toLocaleString('fr-FR')}</b><small>/ {nutrition.settings.calories.toLocaleString('fr-FR')} kcal</small></div>
+    </div>
+    <div className="v108Macros">
+     <p><span><i className="prot"/>PROTÉINES</span><b>{consumedProtein} / {nutrition.settings.protein} g</b><em><i style={{width:`${proteinPct}%`}}/></em></p>
+     <p><span><i className="carb"/>GLUCIDES</span><b>{consumedCarbs} / {nutrition.settings.carbs} g</b><em><i style={{width:`${carbsPct}%`}}/></em></p>
+     <p><span><i className="fat"/>LIPIDES</span><b>{consumedFat} / {nutrition.settings.fat} g</b><em><i style={{width:`${fatPct}%`}}/></em></p>
     </div>
    </section>
 
-   <section className="v104StatsRow">
-    <button onClick={()=>setScreen('progress')}><small>PAS</small><b>{latest?.steps!=null?latest.steps.toLocaleString('fr-FR'):'—'}</b></button>
-    <button onClick={()=>setScreen('adaptive')}><small>SOMMEIL</small><b>{latest?.sleep!=null?`${latest.sleep}/5`:'—'}</b></button>
-    <button onClick={()=>setScreen('adaptive')}><small>RÉCUP</small><b>{recoveryPct!=null?`${recoveryPct}%`:'—'}</b></button>
+   <section className="v108StatsRow">
+    <button onClick={()=>setScreen('progress')}><Icon name="footsteps" size={16}/><small>PAS</small><b>{latest?.steps!=null?latest.steps.toLocaleString('fr-FR'):'—'}</b></button>
+    <button onClick={()=>setScreen('adaptive')}><Icon name="moon" size={16}/><small>SOMMEIL</small><b>{latest?.sleep!=null?`${latest.sleep}/5`:'—'}</b></button>
+    <button onClick={()=>setScreen('adaptive')}><Icon name="heartPulse" size={16}/><small>RÉCUP</small><b>{recoveryPct!=null?`${recoveryPct}%`:'—'}</b></button>
    </section>
 
-   <button className="v104PlanCard" onClick={()=>setScreen('adaptive')}>
+   <button className="v104PlanCard v108PlanCard" onClick={()=>setScreen('adaptive')}>
+    <svg className="v108PlanWave" viewBox="0 0 160 60" preserveAspectRatio="none" aria-hidden="true">
+     <path d="M0 42 C 18 18, 32 18, 48 34 S 78 54, 96 30 S 130 6, 160 26" fill="none" stroke="url(#v108WaveGrad)" strokeWidth="2.4"/>
+     <defs><linearGradient id="v108WaveGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stopColor="#00E5C7"/><stop offset="1" stopColor="#7C3AED"/>
+     </linearGradient></defs>
+    </svg>
     <div><small>PLAN ACTUEL</small><b>Adaptive {nutrition.settings.goal}</b><span>Semaine {weekNumber} · {planGoalLabel}</span></div>
    </button>
    <button className="v104NextSession" onClick={()=>plan==='Cardio'?setCardioOpen(true):setScreen('workout')}>
-    <span className="v107NextThumb">{planThumb?<img src={planThumb} alt=""/>:<Icon name="dumbbell"/>}</span>
+    <span className="v107NextThumb">{planThumb?<img src={planThumb} alt="" onError={thumbFallback}/>:<Icon name="dumbbell"/>}</span>
     <span className="v107NextText"><small>PROCHAINE SÉANCE</small><b>{planLabel}{planMinutes!=null&&<em> · ~{planMinutes} min</em>}</b>{planIsRappel&&<em className="v104Rappel">RAPPEL</em>}</span>
-    <strong><Icon name="play" size={16}/></strong>
+    <strong className="v108PlayGlow"><Icon name="play" size={16}/></strong>
    </button>
 
    <BottomNav screen="today" setScreen={setScreen}/>
