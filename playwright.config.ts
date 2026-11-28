@@ -1,9 +1,10 @@
 import { defineConfig } from '@playwright/test'
 import { existsSync } from 'node:fs'
 
-const sandboxChromium = '/opt/pw-browsers/chromium'
-const launchOptions = existsSync(sandboxChromium)
-  ? { executablePath: sandboxChromium, args: ['--no-sandbox'] }
+const chromium = [process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE, '/opt/pw-browsers/chromium']
+  .find((path): path is string => Boolean(path && existsSync(path)))
+const launchOptions = chromium
+  ? { executablePath: chromium, args: ['--no-sandbox'] }
   : {}
 
 export default defineConfig({

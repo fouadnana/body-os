@@ -110,3 +110,17 @@ test.describe('Plus (Phase 1 — remplace l\'onglet Coach)', () => {
     await expect(page.locator('.v9Week')).toBeVisible()
   })
 })
+
+test('Today renders persisted nutrition as planned and caps progress at the target', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('bodyos.nutrition.meals.v1', JSON.stringify([
+      { kcal: 3200, protein: 100, carbs: 0, fat: 45 },
+    ]))
+  })
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'Nutrition planifiée' })).toBeVisible()
+  await expect(page.getByRole('img', { name: /3\s200 kilocalories planifiées sur 2\s600/ })).toBeVisible()
+  await expect(page.locator('.performanceRingFill')).toHaveAttribute('stroke-dasharray', '100 100')
+  await expect(page.locator('.performanceTrack i').nth(0)).toHaveAttribute('style', 'width: 50%;')
+  await expect(page.locator('.performanceTrack i').nth(1)).toHaveAttribute('style', 'width: 0%;')
+})

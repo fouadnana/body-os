@@ -1487,45 +1487,6 @@ body{
 }
 
 
-/* =========================================================
-   BODY OS V10.4 — TRUE MOBILE-FIRST TODAY REBUILD
-   The legacy full-screen screenshot is no longer used as the Today UI.
-   ========================================================= */
-.v104Today{
-  --safe-top:max(12px, env(safe-area-inset-top));
-  --safe-bottom:max(8px, env(safe-area-inset-bottom));
-  min-height:100dvh;
-  width:100%;
-  padding:var(--safe-top) 0 calc(74px + var(--safe-bottom));
-  position:relative;
-  overflow-x:hidden;
-  background:
-    radial-gradient(circle at 52% 24%,rgba(54,151,169,.23),transparent 28%),
-    linear-gradient(180deg,#0d162a 0%,var(--c-071b22) 62%,#07171d 100%);
-}
-.v104Top{
-  height:44px;
-  padding:0 18px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  position:relative;
-  z-index:5;
-}
-.v104Brand{display:flex;align-items:center;gap:9px}
-.v104Brand>i{
-  width:32px;height:32px;border-radius:50%;
-  background:conic-gradient(#4df4ef 0 38%,#b9ed51 38% 55%,#2d7787 55% 100%);
-  position:relative;box-shadow:0 0 16px rgba(52,237,236,.26)
-}
-.v104Brand>i:after{content:"";position:absolute;inset:6px;border-radius:50%;background:#132137}
-.v104Brand b{display:block;font-size:16px;line-height:1;letter-spacing:.035em;font-family:var(--font-display);font-weight:800}
-.v104Brand small{display:block;margin-top:4px;color:#adc2c8;font-size:6px;letter-spacing:.09em}
-.v104Top>button{
-  width:36px;height:30px;border:1px solid rgba(160,239,239,.16);
-  border-radius:14px;background:rgba(29,44,68,.62);color:#c8e5e8;
-  font-size:9px;font-weight:800;
-}
 .v104Hero{
   height:min(58dvh,510px);
   min-height:430px;
@@ -1616,55 +1577,6 @@ body{
 .v9RepStepper button{border:0;background:rgba(255,255,255,.06);color:var(--c-9cc4c9);font-size:13px;width:20px;height:20px;border-radius:50%}
 .v9RirStepper{justify-content:flex-start}
 .v9ProgressGrid article{cursor:pointer}
-.v107Greeting{padding:14px 18px 2px}
-.v107Greeting b{display:block;font-size:19px;font-family:var(--font-display);font-weight:800}
-.v107Greeting small{display:block;margin-top:4px;color:#9fbac0;font-size:11px}
-.v107Week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 14px 0}
-.v107Week>div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0;border-radius:12px;border:1px solid rgba(203,244,245,.12);background:rgba(24,38,62,.4)}
-.v107Week>div.today{border-color:var(--cyan)}
-.v107Week>div small{font-size:9px;color:#9fbac0;text-transform:uppercase}
-.v107Week>div span{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;color:#0b1220}
-.v107Week>div.today:not(.done) span{border:1px solid var(--cyan)}
-.v107Week>div.done span{background:var(--cyan)}
-.v107Dash{display:flex;align-items:center;gap:16px;margin:16px 14px 0;padding:14px;border:1px solid var(--line);border-radius:18px;background:rgba(24,38,62,.55)}
-.v107Ring.v9MacroRing{width:92px;height:92px;flex:0 0 auto}
-.v107Ring.v9MacroRing b{font-size:16px}
-.v107Ring.v9MacroRing small{font-size:7px}
-.v107Macros{flex:1;display:grid;gap:9px}
-.v107Macros p{display:grid;grid-template-columns:8px 1fr auto;align-items:center;gap:7px;margin:0}
-.v107Macros p i{width:8px;height:8px;border-radius:50%;background:var(--cyan)}
-.v107Macros p:nth-child(2) i{background:#7fcfd3}
-.v107Macros p:nth-child(3) i{background:var(--orange)}
-.v107Macros p span{font-size:8px;color:#9fbac0;letter-spacing:.04em}
-.v107Macros p b{font-size:11px;font-weight:650;white-space:nowrap}
-.v104NextSession{gap:10px}
-.v104NextSession .v107NextThumb{width:40px;height:40px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:rgba(14,26,46,.8);color:var(--cyan);flex:0 0 auto}
-.v104NextSession .v107NextThumb img{width:100%;height:100%;object-fit:cover}
-.v104NextSession .v107NextText{flex:1;display:grid}
-.v104StatsRow{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 14px 0}
-.v104StatsRow button{height:52px;border-radius:14px;border:1px solid rgba(203,244,245,.18);background:rgba(24,38,62,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:inherit;color:inherit;cursor:pointer}
-.v104StatsRow small{font-size:7px;color:#a9bdc2;letter-spacing:.04em}
-.v104StatsRow b{font-size:13px;font-weight:650;color:#edfafa}
-.v104PlanCard{
-  width:calc(100% - 28px);margin:12px 14px 0;padding:12px 15px;
-  border:1px solid rgba(126,240,238,.4);border-radius:18px;
-  background:linear-gradient(90deg,rgba(11,24,44,.95),rgba(17,40,61,.85));
-  color:#edfafa;display:block;text-align:left;font:inherit;cursor:pointer;
-}
-.v104PlanCard small{display:block;font-size:7px;color:#9fbac0;letter-spacing:.04em}
-.v104PlanCard b{display:block;font-size:14px;margin-top:3px}
-.v104PlanCard span{display:block;font-size:9px;color:#9fbac0;margin-top:3px}
-.v104NextSession{
-  width:calc(100% - 28px);min-height:64px;margin:8px 14px 0;padding:8px 15px;
-  border:1px solid rgba(203,244,245,.18);border-radius:16px;
-  background:rgba(24,38,62,.55);color:#edfafa;display:flex;align-items:center;
-  text-align:left;font:inherit;cursor:pointer;
-}
-.v104NextSession span{flex:1;display:block}
-.v104NextSession small{display:block;font-size:7px;color:#9fbac0;letter-spacing:.04em}
-.v104NextSession b{display:block;font-size:11px;margin-top:2px}
-.v104NextSession b em{font-style:normal;color:#9fbac0;font-size:9px}
-.v104NextSession strong{font-size:14px;color:#58eff0}
 .v104AdaptiveCard{
   width:calc(100% - 28px);height:58px;margin:12px 14px 8px;padding:0 15px;
   border:1px solid #4ee7e7;border-radius:22px;
@@ -1676,16 +1588,6 @@ body{
 .v104AdaptiveCard b{display:block;font-size:11px}
 .v104AdaptiveCard small{display:block;color:#9fbac0;font-size:8px;margin-top:3px}
 .v104AdaptiveCard strong{font-size:20px}
-.v104Today>.v9Bottom{
-  position:fixed;left:50%;transform:translateX(-50%);
-  bottom:0;width:min(100%,430px);height:calc(58px + var(--safe-bottom));
-  padding-bottom:var(--safe-bottom);
-  z-index:20;background:rgba(5,22,28,.94);backdrop-filter:blur(16px);
-  border-top:1px solid rgba(146,221,225,.11);
-}
-.v104Today>.v9Bottom button small{font-size:7px}
-.v104Today>.v9Bottom button span{font-size:21px}
-
 /* App shell is a true mobile viewport on phones. */
 @media (max-width:430px){
   html,body,#root{width:100%;min-height:100%;margin:0;background:var(--c-06141a)}
@@ -1700,7 +1602,6 @@ body{
   }
 }
 @media (max-width:390px){
-  .v104Top{padding-left:14px;padding-right:14px}
   .v104Mode{left:14px}.v104Weight{left:14px}.v104Waist{right:14px}
   .v104Trajectory{left:14px;right:14px}
   .v104Hero{height:min(56dvh,485px);min-height:410px}

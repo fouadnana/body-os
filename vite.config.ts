@@ -9,7 +9,11 @@ export default defineConfig({
     VitePWA({
       registerType:'autoUpdate',
       injectRegister:false,
-      workbox:{cleanupOutdatedCaches:true,clientsClaim:true,skipWaiting:true},
+      includeAssets:['apple-touch-icon.png'],
+      workbox:{
+        cleanupOutdatedCaches:true,clientsClaim:true,skipWaiting:true,
+        globPatterns:['**/*.{js,css,html,woff2,svg}', '!*.svg']
+      },
       manifest:{
         name:'BODY OS — AI CUT',
         short_name:'BODY OS',

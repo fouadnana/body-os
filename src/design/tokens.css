@@ -1,0 +1,36 @@
+@font-face {
+  font-family: Inter;
+  src: url('./fonts/inter.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Sora;
+  src: url('./fonts/sora.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  --performance-cyan: #00e5c7;
+  --performance-violet: #7c3aed;
+  --performance-base: #0b1220;
+  --performance-panel: #162033;
+  --performance-raised: #1f2a44;
+  --performance-text: #f4f7ff;
+  --performance-muted: #aebbd2;
+  --performance-line: #324360;
+  --performance-radius: 18px;
+  --performance-label-size: 10px;
+  --performance-motion: 90ms ease-out;
+}
+
+.performanceSurface {
+  border: 1px solid var(--performance-line);
+  border-radius: var(--performance-radius);
+  background: linear-gradient(145deg, var(--performance-raised), var(--performance-panel) 72%);
+  box-shadow: inset 0 1px rgb(255 255 255 / .04), 0 8px 24px rgb(0 0 0 / .13);
+}
