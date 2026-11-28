@@ -1,0 +1,89 @@
+.performanceWorkout {
+  color: var(--performance-text);
+  background: radial-gradient(ellipse at 100% 0, #14283d, transparent 55%), #081320;
+}
+
+.performanceWorkout.v9Exercise {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+}
+
+.performanceWorkout .v9TitleBar { gap: 8px; margin-bottom: 10px; }
+.performanceWorkout .v9TitleBar > button { min-width: 44px; min-height: 44px; }
+.performanceWorkout .v9TitleBar b { font: 700 15px/1.3 var(--font-display); }
+.performanceWorkout .v9TitleBar small, .performanceWorkout .v982SessionHeading em {
+  color: #c6d5e9;
+  font-size: 11px;
+}
+
+.performanceExerciseRail { display: flex; gap: 4px; margin: 0 0 14px; }
+.performanceExerciseRail i { flex: 1; height: 4px; border-radius: 4px; background: #243752; }
+.performanceExerciseRail i.current { background: var(--performance-cyan); box-shadow: 0 0 8px #00e5c772; }
+
+.performanceWorkout .v9ExerciseHead { height: auto !important; gap: 12px; }
+.performanceWorkout .v9ExerciseHead span { min-width: 0; }
+.performanceWorkout .v9ExerciseHead b { font: 750 clamp(20px, 6vw, 26px)/1.16 var(--font-display) !important; overflow-wrap: anywhere; }
+.performanceWorkout .v9ExerciseHead small, .performanceWorkout .v9ExerciseHead em { font-size: 11px !important; }
+.performanceWorkout .v9ExerciseThumb { width: clamp(78px, 26vw, 112px); height: clamp(78px, 26vw, 112px); }
+.performanceWorkout .v9ExerciseThumb i { inset: auto 6px 6px auto; width: 30px; height: 30px; border: 1px solid var(--performance-cyan); }
+.performanceWorkout .v9ExerciseMuscles { color: #c6d5e9; font-size: 12px; line-height: 1.4; }
+
+.performanceWorkout .v9SetsTable { padding: 9px; background: #101e31; }
+.performanceWorkoutTabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 4px;
+  border-radius: 20px;
+  background: #1a2b42;
+}
+.performanceWorkoutTabs b, .performanceWorkoutTabs button { padding: 7px; border-radius: 16px; text-align: center; font-size: 12px; }
+.performanceWorkoutTabs b { color: #062027; background: var(--performance-cyan); }
+.performanceWorkoutTabs button { background: transparent; border: 0; color: var(--performance-text); }
+.performanceWorkout .v9SetsHead { color: #d6e0ef; font-size: 11px; }
+
+.performanceWorkout .v9SetPanel {
+  border-color: #00e5c78a !important;
+  background: linear-gradient(135deg, #123241, #142339) !important;
+  box-shadow: inset 0 0 14px #00e5c719;
+}
+.performanceWorkout .v9SetPanel > small { color: #e4effa; font-size: 11px !important; }
+.performanceWorkout .v9SetRow { gap: 4px; }
+.performanceWorkout .v9SetRow .v9Load { gap: 3px !important; }
+.performanceWorkout .v9SetRow .v9Load em { display: none; }
+.performanceWorkout .v9ProgressionNote {
+  border-color: #9773eb9c;
+  background: linear-gradient(135deg, #2b2549, #16233a);
+  color: #eee4ff;
+  font-size: 12px;
+}
+.performanceWorkout .v9ExerciseActions .pulse { background: var(--performance-cyan) !important; color: #062027; }
+.performanceWorkout .v9ExerciseList b { color: #edf5ff; }
+.performanceWorkout .v9ExerciseList span em { color: #c6d5e9; font-size: 11px; }
+.performanceExerciseNavigation { display: flex; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 12px; }
+.performanceExerciseNavigation button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--performance-line);
+  border-radius: 12px;
+  background: var(--performance-panel);
+  color: var(--performance-text);
+  font-size: 12px;
+}
+.performanceExerciseNavigation button:disabled { opacity: .45; }
+.performanceWorkout button:focus-visible { outline: 2px solid var(--performance-cyan); outline-offset: 2px; }
+.performanceRest .v9Timer b { color: var(--performance-cyan); font-variant-numeric: tabular-nums; }
+.performanceRest .v9Timer small { color: #d6e0ef; }
+
+.performanceWorkout .v93Prescription small { color: #c6d5e9; font-size: 10px; }
+.performanceWorkout .v93Prescription b { font-size: 12px; }
+.performanceWorkout .v9LastSet small { color: #c6d5e9; font-size: 10px !important; }
+.performanceWorkout .v9LastSet b { font-size: 12px !important; }
+.performanceWorkout .v9ExerciseActions button:not(.pulse) { font-size: 11px !important; }

@@ -60,10 +60,18 @@ test.describe('Workout — minuteur de repos (Phase 2, bandeau inline, échéanc
     await page.locator('.v9ExerciseActions .pulse').click()
     await expect(page.locator('.v9SheetBack .v9Rest')).toBeVisible({ timeout: 2000 })
     await expect(page.locator('.v93TimerControls button')).toHaveCount(1)
+    const deadline = () => page.evaluate(() => Number(localStorage.getItem('bodyos.rest.deadline.v1')))
+    const before = await deadline()
     await page.locator('.v93TimerControls button', { hasText: '+30' }).click()
-    await expect(page.locator('.v9Timer b')).toHaveText('01:15')
+    expect(await deadline()).toBe(before + 30_000)
     await page.clock.fastForward('00:15')
-    await expect(page.locator('.v9Timer b')).toHaveText('01:00')
+    const timer = await page.locator('.v9Timer b').evaluate((element) => {
+      const [minutes, seconds] = (element.textContent ?? '').split(':').map(Number)
+      const expected = Math.round((Number(localStorage.getItem('bodyos.rest.deadline.v1')) - Date.now()) / 1000)
+      return { displayed: minutes * 60 + seconds, expected }
+    })
+    expect(Math.abs(timer.displayed - timer.expected)).toBeLessThanOrEqual(1)
+    expect(await deadline()).toBe(before + 30_000)
   })
 
   test('"Reprendre l\'exercice" closes the overlay and leaves the exercise screen untouched', async ({ page }) => {

@@ -35,7 +35,7 @@
 .v104Brand b {
   color: var(--performance-text);
   font: italic 800 22px/1 var(--font-display);
-  letter-spacing: -.065em;
+  letter-spacing: -.035em;
 }
 
 .v104Brand b span { color: var(--performance-cyan); }
@@ -54,8 +54,7 @@
 .v107Greeting h1 {
   margin: 0;
   font: 800 clamp(25px, 6.6vw, 30px)/1.1 var(--font-display);
-  letter-spacing: -.065em;
-  text-shadow: 0 3px 18px var(--performance-base);
+  letter-spacing: -.035em;
 }
 
 .v107Greeting small {
@@ -74,7 +73,7 @@
 }
 
 .v107Week > div { display: grid; justify-items: center; gap: 10px; }
-.v107Week small { color: #e2edf9; font-size: 11px; font-weight: 650; }
+.v107Week small { color: #e2edf9; font-size: 12px; font-weight: 650; }
 .v107Week i {
   display: grid;
   place-items: center;
@@ -105,7 +104,7 @@
   align-self: end;
   margin: 0 0 3px;
   color: var(--performance-muted);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
 }
 .v107Dash .performanceRing { grid-column: 1; grid-row: 1 / span 2; }
@@ -142,14 +141,14 @@
 .v104PlanCard small {
   display: block;
   color: var(--performance-muted);
-  font-size: var(--performance-label-size);
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .065em;
   text-transform: none;
 }
 
 .v104PlanCard b { display: block; margin: 4px 0; font: 800 17px/1.1 var(--font-display); }
-.v104PlanCard span { display: block; color: #c4cce3; font-size: 11px; }
+.v104PlanCard span { display: block; color: #c4cce3; font-size: 12px; }
 .v104PlanCard small { display: flex; align-items: center; gap: 6px; }
 .v104PlanCard small svg { color: #c3a0ff; }
 .v104NextSession { min-height: clamp(74px, 9dvh, 86px); background: linear-gradient(145deg, #132438, #0c1a2a); }
@@ -165,7 +164,7 @@
 .v107NextThumb { background: #222744; color: #d4b5ff; }
 .v107NextText { flex: 1; min-width: 0; }
 .v107NextText b { display: block; margin-top: 4px; font-size: 13px; }
-.v107NextText small { display: block; margin-top: 4px; color: var(--performance-muted); font-size: 11px; }
+.v107NextText small { display: block; margin-top: 4px; color: var(--performance-muted); font-size: 12px; }
 .v107NextText em { font-style: normal; }
 .v107NextText .v104Rappel { display: inline-block; margin-top: 3px; }
 .v104NextSession strong {
@@ -177,8 +176,8 @@
 
 .v104Today > .v9Bottom {
   position: fixed;
-  inset: auto auto 0 50%;
-  transform: translateX(-50%);
+  inset: auto 0 0;
+  margin-inline: auto;
   width: min(100%, 430px);
   height: calc(62px + var(--safe-bottom));
   padding: 5px var(--today-gutter) var(--safe-bottom);
@@ -200,8 +199,17 @@
   background: radial-gradient(ellipse at top, rgb(0 229 199 / .15), transparent 75%);
 }
 
-.v104Today > .v9Bottom button small { font-size: 10px; }
+.v104Today > .v9Bottom button small { font-size: 12px; }
 
 @media (prefers-reduced-motion: reduce) {
   .v104Today button { transition: none; }
+}
+
+.v104Today .performanceRing small,
+.v104Today .performanceMacro span,
+.v104Today .performanceMacro b,
+.v104Today .performanceMetric small {
+  color: #d6e0ef;
+  font-size: 12px;
+  line-height: 1.25;
 }
