@@ -1,0 +1,215 @@
+.v104Today {
+  --today-gutter: clamp(14px, 4.1vw, 19px);
+  --safe-top: max(14px, env(safe-area-inset-top));
+  --safe-bottom: max(8px, env(safe-area-inset-bottom));
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  padding: var(--safe-top) var(--today-gutter) calc(78px + var(--safe-bottom));
+  color: var(--performance-text);
+  background:
+    linear-gradient(180deg, transparent 116px, #061522 238px, #040d18 100%),
+    url('./art/summit.svg') right -12px top 30px / 95% auto no-repeat,
+    #040e1b;
+}
+
+.v104Today button {
+  cursor: pointer;
+  transition: transform var(--performance-motion), filter var(--performance-motion);
+}
+
+.v104Today button:focus-visible {
+  outline: 2px solid var(--performance-cyan);
+  outline-offset: 2px;
+}
+
+.v104Today button:active { transform: scale(.98); }
+
+.v104Top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.v104Brand { display: flex; align-items: center; gap: 8px; color: var(--performance-cyan); }
+.v104Brand b {
+  color: var(--performance-text);
+  font: italic 800 22px/1 var(--font-display);
+  letter-spacing: -.035em;
+}
+
+.v104Brand b span { color: var(--performance-cyan); }
+.v104Top > button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  color: var(--performance-text);
+  background: transparent;
+}
+
+.v107Greeting { padding: clamp(12px, 2.6dvh, 28px) 0 27px; }
+.v107Greeting h1 {
+  margin: 0;
+  font: 800 clamp(25px, 6.6vw, 30px)/1.1 var(--font-display);
+  letter-spacing: -.035em;
+}
+
+.v107Greeting small {
+  display: block;
+  margin-top: 6px;
+  color: #d1dcf1;
+  font-size: 13px;
+}
+
+.performanceStack { display: grid; gap: clamp(14px, calc(5.5dvh - 24px), 29px); }
+
+.v107Week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+}
+
+.v107Week > div { display: grid; justify-items: center; gap: 10px; }
+.v107Week small { color: #e2edf9; font-size: 12px; font-weight: 650; }
+.v107Week i {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #14263a;
+  color: var(--performance-cyan);
+  font: 700 8px/1 var(--font-body);
+}
+.v107Week .done i { background: #0b2938; box-shadow: 0 0 10px rgb(0 229 199 / .24); }
+.v107Week [aria-current] i {
+  outline: 1px solid #8c6af0;
+  outline-offset: 2px;
+  box-shadow: 0 0 11px rgb(0 229 199 / .23);
+}
+
+.v107Dash {
+  display: grid;
+  grid-template-columns: minmax(0, .98fr) minmax(0, 1fr);
+  align-items: center;
+  margin-top: 8px;
+  gap: 2px clamp(12px, 3.5vw, 18px);
+}
+.v107Dash h2 {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  margin: 0 0 3px;
+  color: var(--performance-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.v107Dash .performanceRing { grid-column: 1; grid-row: 1 / span 2; }
+.v107Macros { grid-column: 2; grid-row: 2; display: grid; gap: 7px; }
+
+.v104StatsRow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.v104StatsRow .performanceMetric {
+  justify-items: center;
+  min-height: clamp(83px, 10.6dvh, 99px);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #152436, #0c1a2a);
+  text-align: center;
+}
+.v104PlanCard, .v104NextSession {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  color: var(--performance-text);
+  text-align: left;
+}
+
+.v104PlanCard {
+  justify-content: space-between;
+  min-height: clamp(95px, 12dvh, 108px);
+  border-color: #534a80;
+  background:
+    url('./art/adaptive.svg') right bottom / 55% 100% no-repeat,
+    linear-gradient(135deg, #192540, #102233 64%, #131e36);
+  box-shadow: inset 0 1px 5px rgb(141 115 249 / .32), 0 0 14px rgb(89 91 223 / .2);
+}
+
+.v104PlanCard small {
+  display: block;
+  color: var(--performance-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .065em;
+  text-transform: none;
+}
+
+.v104PlanCard b { display: block; margin: 4px 0; font: 800 17px/1.1 var(--font-display); }
+.v104PlanCard span { display: block; color: #c4cce3; font-size: 12px; }
+.v104PlanCard small { display: flex; align-items: center; gap: 6px; }
+.v104PlanCard small svg { color: #c3a0ff; }
+.v104NextSession { min-height: clamp(74px, 9dvh, 86px); background: linear-gradient(145deg, #132438, #0c1a2a); }
+.v107NextThumb, .v104NextSession strong {
+  display: grid;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 13px;
+}
+
+.v107NextThumb { background: #222744; color: #d4b5ff; }
+.v107NextText { flex: 1; min-width: 0; }
+.v107NextText b { display: block; margin-top: 4px; font-size: 13px; }
+.v107NextText small { display: block; margin-top: 4px; color: var(--performance-muted); font-size: 12px; }
+.v107NextText em { font-style: normal; }
+.v107NextText .v104Rappel { display: inline-block; margin-top: 3px; }
+.v104NextSession strong {
+  color: #081524;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5bfff1, var(--performance-cyan));
+  box-shadow: 0 0 18px rgb(0 229 199 / .29);
+}
+
+.v104Today > .v9Bottom {
+  position: fixed;
+  inset: auto 0 0;
+  margin-inline: auto;
+  width: min(100%, 430px);
+  height: calc(62px + var(--safe-bottom));
+  padding: 5px var(--today-gutter) var(--safe-bottom);
+  border-top: 1px solid var(--performance-line);
+  background: linear-gradient(180deg, #0b1c2d, #06111e);
+  backdrop-filter: none;
+}
+
+.v104Today > .v9Bottom button {
+  min-height: 44px;
+  border-radius: 11px;
+  color: var(--performance-muted);
+}
+
+.v104Today > .v9Bottom .v9Icon { width: 22px; height: 22px; }
+
+.v104Today > .v9Bottom button.active {
+  color: var(--performance-cyan);
+  background: radial-gradient(ellipse at top, rgb(0 229 199 / .15), transparent 75%);
+}
+
+.v104Today > .v9Bottom button small { font-size: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .v104Today button { transition: none; }
+}
+
+.v104Today .performanceRing small,
+.v104Today .performanceMacro span,
+.v104Today .performanceMacro b,
+.v104Today .performanceMetric small {
+  color: #d6e0ef;
+  font-size: 12px;
+  line-height: 1.25;
+}

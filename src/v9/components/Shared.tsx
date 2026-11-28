@@ -8,7 +8,7 @@ import { readTemplates } from '../storage'
 // Jeu d'icônes SVG partagé (remplace les anciens glyphes Unicode ◇ ♜ ✣ ♧
 // utilisés comme icônes de substitution) — traits `currentColor`, cohérent
 // avec le style de la maquette V3.
-export type IconName='home'|'dumbbell'|'fork'|'chart'|'user'|'search'|'star'|'chevronLeft'|'chevronRight'|'play'|'settings'|'bell'|'plus'|'grid'|'list'|'check'
+export type IconName='home'|'dumbbell'|'fork'|'chart'|'user'|'search'|'star'|'chevronLeft'|'chevronRight'|'play'|'settings'|'bell'|'plus'|'grid'|'list'|'check'|'steps'|'bed'|'heart'|'trend'
 const ICON_PATHS:Record<IconName,string>={
  home:'M12 3.5 4 9.5V20h5v-6h6v6h5V9.5Z',
  dumbbell:'M4 10v4M2 9v6M7 7v10M17 7v10M22 9v6M20 10v4M9 12h6',
@@ -25,6 +25,10 @@ const ICON_PATHS:Record<IconName,string>={
  plus:'M12 5v14M5 12h14',
  grid:'M4 4h7v7H4ZM13 4h7v7h-7ZM4 13h7v7H4ZM13 13h7v7h-7Z',
  list:'M4 6h16M4 12h16M4 18h16',
+ steps:'M7 3c-2 0-3 3-3 5s1 3 2 3 3-1 3-3V5c0-1-1-2-2-2ZM6 14v2M16 8c2 0 4 3 4 5s-1 3-2 3-3-1-3-3V9c0-1 0-1 1-1ZM18 19v2',
+ bed:'M3 6v13m18-6v6M3 16h18M3 12h18v4M6 12V8h5v4m2-4h4a4 4 0 0 1 4 4',
+ heart:'M12 20 4 12a4.5 4.5 0 0 1 8-4 4.5 4.5 0 0 1 8 4Z',
+ trend:'M3 17l6-6 4 4 7-8m-5 0h5v5',
  check:'M4 12.5 9.5 18 20 6',
 }
 const ALWAYS_FILLED:Partial<Record<IconName,true>>={play:true,home:true}
@@ -52,7 +56,7 @@ export function OptionsSheet({title,options,close}:{title:string,options:{label:
 
 export function BottomNav({screen,setScreen}:{screen:Screen,setScreen:(s:Screen)=>void}){
  const items:[Screen,IconName,string][]=[['today','home','Today'],['workout','dumbbell','Séance'],['nutrition','fork','Nutrition'],['progress','chart','Progrès'],['plus','user','Plus']]
- return <nav className="v9Bottom">{items.map(([id,ic,l])=><button key={id} className={screen===id?'active':''} onClick={()=>setScreen(id)}><Icon name={ic}/><small>{l}</small></button>)}</nav>
+ return <nav className="v9Bottom" aria-label="Navigation principale">{items.map(([id,ic,l])=><button key={id} className={screen===id?'active':''} aria-current={screen===id?'page':undefined} onClick={()=>setScreen(id)}><Icon name={ic}/><small>{l}</small></button>)}</nav>
 }
 
 export function ProgramSheet({schedule,close,onSave}:{schedule:DayPlan[],close:()=>void,onSave:(s:DayPlan[])=>void}){

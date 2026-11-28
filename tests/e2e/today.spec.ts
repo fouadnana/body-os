@@ -29,7 +29,7 @@ test.describe('Today', () => {
 
   test('Prochaine séance card opens the workout screen for today\'s plan', async ({ page }) => {
     await page.goto('/')
-    const planText = await page.locator('.v104NextSession b').textContent()
+    const planText = await page.locator('.v104NextSession small').textContent()
     test.skip(planText === 'Repos' || planText === 'Cardio', 'today is Repos/Cardio in the default schedule — nothing to assert here')
     await page.locator('.v104NextSession').click()
     await expect(page.locator('.v982SessionHeading')).toBeVisible()
@@ -66,7 +66,7 @@ test.describe('Today', () => {
 
   test('the Prochaine séance card shows the real scheduled template name and a non-fixed duration', async ({ page }) => {
     await page.goto('/')
-    const planText = await page.locator('.v104NextSession b').textContent()
+    const planText = await page.locator('.v104NextSession small').textContent()
     test.skip(planText === 'Repos' || planText === 'Cardio', 'today is Repos/Cardio in the default schedule — nothing to assert here')
 
     const expectedName = await page.evaluate(() => {
@@ -76,8 +76,8 @@ test.describe('Today', () => {
       const todayIdx = (new Date().getDay() + 6) % 7
       return templates.find((t: { id: string }) => t.id === schedule[todayIdx])?.name
     })
-    await expect(page.locator('.v104NextSession b')).toContainText(expectedName!)
-    await expect(page.locator('.v104NextSession b')).toContainText('min')
+    await expect(page.locator('.v104NextSession small')).toContainText(expectedName!)
+    await expect(page.locator('.v104NextSession small')).toContainText('min')
   })
 })
 
@@ -109,4 +109,18 @@ test.describe('Plus (Phase 1 — remplace l\'onglet Coach)', () => {
     await page.locator('button', { hasText: 'Plan — Semaine' }).click()
     await expect(page.locator('.v9Week')).toBeVisible()
   })
+})
+
+test('Today renders persisted nutrition as planned and caps progress at the target', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('bodyos.nutrition.meals.v1', JSON.stringify([
+      { kcal: 3200, protein: 100, carbs: 0, fat: 45 },
+    ]))
+  })
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'Nutrition planifiée' })).toBeVisible()
+  await expect(page.getByRole('img', { name: /3\s200 kilocalories planifiées sur 2\s600/ })).toBeVisible()
+  await expect(page.locator('.performanceRingFill')).toHaveAttribute('stroke-dasharray', '100 100')
+  await expect(page.locator('.performanceTrack i').nth(0)).toHaveAttribute('style', 'width: 50%;')
+  await expect(page.locator('.performanceTrack i').nth(1)).toHaveAttribute('style', 'width: 0%;')
 })

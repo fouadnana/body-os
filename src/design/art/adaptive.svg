@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 116" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="wave" x2="1" y2="0">
+      <stop stop-color="#00e5c7" stop-opacity="0"/><stop offset=".52" stop-color="#37f5f1"/><stop offset=".99" stop-color="#a17aff"/>
+    </linearGradient>
+    <linearGradient id="area" x2="0" y2="1">
+      <stop stop-color="#a17aff" stop-opacity=".5"/><stop offset="1" stop-color="#00e5c7" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <path d="M0 110C55 124 70 56 105 70s49 38 73-11 30-41 46-36v93H0Z" fill="url(#area)"/>
+  <path d="M0 110C55 124 70 56 105 70s49 38 73-11 30-41 46-36" stroke="url(#wave)" stroke-width="11" filter="url(#glow)"/>
+  <path d="M0 110C55 124 70 56 105 70s49 38 73-11 30-41 46-36" stroke="url(#wave)" stroke-width="2"/>
+  <path d="M8 116c48 1 70-49 101-39s48 25 73-14 32-35 42-34M30 116c34-6 56-35 82-32s42 20 70-15 31-33 42-34" stroke="url(#wave)" opacity=".31"/>
+</svg>
