@@ -7,7 +7,7 @@ import {
  NUTRITION_MEALS_KEY, NUTRITION_SETTINGS_KEY, SCHEDULE_KEY,
  readDailyLog, readJSON, readTemplates, readWorkoutHistory, writeJSON,
 } from '../storage'
-import { computeWeekNumber, isRappelDay, mondayIndex } from '../utils'
+import { computeWeekNumber, isRappelDay, mondayIndex, thumbFallback } from '../utils'
 import { BottomNav, Icon, InfoSheet, ProgramSheet } from '../components/Shared'
 
 export function QuickLogSheet({latest,close,onSave}:{latest:DailyEntry|undefined,close:()=>void,onSave:(patch:Partial<DailyEntry>)=>void}){
@@ -123,7 +123,7 @@ export function Today({setScreen}:{setScreen:(s:Screen)=>void}){
     <div><small>PLAN ACTUEL</small><b>Adaptive {nutrition.settings.goal}</b><span>Semaine {weekNumber} · {planGoalLabel}</span></div>
    </button>
    <button className="v104NextSession" onClick={()=>plan==='Cardio'?setCardioOpen(true):setScreen('workout')}>
-    <span className="v107NextThumb">{planThumb?<img src={planThumb} alt=""/>:<Icon name="dumbbell"/>}</span>
+    <span className="v107NextThumb">{planThumb?<img src={planThumb} alt="" onError={thumbFallback}/>:<Icon name="dumbbell"/>}</span>
     <span className="v107NextText"><small>PROCHAINE SÉANCE</small><b>{planLabel}{planMinutes!=null&&<em> · ~{planMinutes} min</em>}</b>{planIsRappel&&<em className="v104Rappel">RAPPEL</em>}</span>
     <strong><Icon name="play" size={16}/></strong>
    </button>
