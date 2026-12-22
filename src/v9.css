@@ -1589,16 +1589,20 @@ body{
 .v104Kpis button{font:inherit;cursor:pointer}
 .v104Kpis span{font-size:8px;color:#b5c5c8;margin-top:auto}
 .v9TemplateSelect .v9TemplateIcon{flex:0 0 auto!important;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;margin-right:12px;color:#0b1220;background:linear-gradient(145deg,var(--cyan),var(--accent2))}
-.v9ExerciseThumb{position:relative;width:64px;height:64px;flex:0 0 auto;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#141e31;padding:0}
+.v9ExerciseThumb{position:relative;width:64px;height:64px;flex:0 0 auto;border-radius:12px;overflow:hidden;border:1.5px solid transparent;background:linear-gradient(#141e31,#141e31) padding-box,linear-gradient(135deg,var(--cyan),var(--accent2)) border-box;box-shadow:0 0 14px rgba(0,229,199,.2);padding:0}
 .v9ExerciseThumb img{width:100%;height:100%;object-fit:cover}
 .v9ExerciseThumb i{position:absolute;inset:0;margin:auto;width:22px;height:22px;border-radius:50%;background:rgba(10,20,34,.65);color:#fff;display:grid;place-items:center;font-size:10px;font-style:normal}
-.v9ExerciseMuscles{font-size:10px;color:#9fbac0;margin:2px 0 10px}
+.v9GroupTag{display:inline-block;margin-top:6px;padding:4px 11px;border-radius:20px;font-size:9px;font-weight:650;letter-spacing:.03em;color:#0b1220;background:linear-gradient(135deg,var(--cyan),var(--accent2))}
+.v9ExerciseMuscles{font-size:10px;color:#9fbac0;margin:8px 0 10px}
 .v9ExerciseMuscles b{color:#cfe3e7;font-weight:600}
+.v93Prescription span{position:relative}
+.v93Prescription .v9Icon{color:var(--cyan);margin-bottom:4px}
 .v9SetsTable{border:1px solid var(--line);border-radius:16px;background:rgba(23,35,58,.5);padding:12px;margin-top:4px}
 .v9SetsHead{display:grid;grid-template-columns:24px 1fr 1fr 44px;gap:8px;font-size:7px;color:#8fa9b0;letter-spacing:.04em;padding:0 2px 8px}
 .v9TodaySets{margin-top:0;border:0;background:transparent;padding:0}
 .v9TodaySets>small{display:none}
 .v9TodaySets>div{grid-template-columns:24px 1fr 1fr 24px;padding:7px 2px;margin-top:0;border:0;border-bottom:1px solid rgba(255,255,255,.06)}
+.v9SetDone{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--accent2));color:#0b1220;box-shadow:0 0 8px rgba(0,229,199,.35)}
 .v9SetPanel{margin-top:8px;background:rgba(32,46,72,.6);border:1px solid rgba(126,240,238,.3);border-radius:12px;padding:10px}
 .v9SetPanel>small{font-size:7px}
 .v9SetRow{display:grid;grid-template-columns:20px 1fr 1fr 1fr;gap:8px;align-items:center;margin-top:4px}

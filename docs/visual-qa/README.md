@@ -50,3 +50,26 @@ Aucune donnée fictive n'a été introduite : tous les indicateurs vides (Pas/So
 - Pas de test Safari/WebKit réel dans ce round (environnement sans WebKit préinstallé).
 - Pas de mesure chiffrée de la latence d'interaction (outillage de perf non mis en place) — seule une revue de code (aucun traitement bloquant synchrone lourd sur les handlers de clic) donne une assurance qualitative.
 - Les vignettes `img` externes (YouTube) peuvent apparaître vides dans un environnement sans accès réseau sortant (confirmé : elles se chargent normalement avec un accès réseau réel, repli local `onError` déjà en place).
+
+## Incrément 2 — Séance / Fiche exercice
+
+Captures dans `before/workout/` et `after/workout/` (Chromium, iPhone 13 — même limitation WebKit que ci-dessus) : liste des exercices de la séance, détail d'un exercice, overlay de repos.
+
+Constat : la structure (tableau de séries, vignette compacte, prescription) était déjà posée lors d'un round précédent au cadrage formel de cette mission ; sous l'angle plus strict de cette mission (dégradés, halos, cohérence iconographique), il manquait la richesse visuelle déjà appliquée à Today.
+
+Modifications (`src/v9/screens/Workout.tsx`, `src/v9.css`) :
+- Vignette de l'exercice : bordure en dégradé cyan→violet avec halo (au lieu d'une bordure plate).
+- Pastille du groupe musculaire ("Jambes", "Pectoraux"…) en dégradé cyan→violet sous le titre, absente auparavant.
+- Cartes ZONE REPS / RIR CIBLE / REPOS : icône dédiée ajoutée sur chacune (chart / flame / moon du jeu d'icônes partagé).
+- Séries déjà validées : remplace le numéro texte par une pastille dégradée avec icône ✓ (cohérent avec le style "jour fait" de Today).
+
+Non touché dans ce round : l'écran liste "Séance" (bordures plates, glyphe rond vide) et l'overlay Repos (déjà correct visuellement, risque élevé de régression sur `workout-rest-timer.spec.ts` si restructuré en widget inline comme la maquette — gain marginal jugé insuffisant face au risque).
+
+| Critère | Statut | Preuve |
+|---|---|---|
+| Dégradés/halos cohérents avec Today | PASS | `after/workout/exercice-detail.png` |
+| Icônes cohérentes | PASS | mêmes icônes SVG partagées que Today |
+| Préservation données/fonctions | PASS | 162/162 tests verts |
+| Build/lint | PASS | build propre, 0 erreur lint |
+| Écran liste "Séance" retravaillé visuellement | NON FAIT | hors scope de cet incrément, signalé ci-dessus |
+| Minuteur de repos en widget inline (comme la maquette) | NON FAIT | risque de régression jugé trop élevé pour le gain ; voir ci-dessus |
