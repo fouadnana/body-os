@@ -73,3 +73,23 @@ Non touché dans ce round : l'écran liste "Séance" (bordures plates, glyphe ro
 | Build/lint | PASS | build propre, 0 erreur lint |
 | Écran liste "Séance" retravaillé visuellement | NON FAIT | hors scope de cet incrément, signalé ci-dessus |
 | Minuteur de repos en widget inline (comme la maquette) | NON FAIT | risque de régression jugé trop élevé pour le gain ; voir ci-dessus |
+
+## Incrément 3 — Bibliothèque / Mes séances
+
+Captures "après" uniquement dans `after/bibliotheque/` et `after/messeances/` — **pas de capture "avant" cette fois** (oubli de process signalé ici plutôt que reconstitué a posteriori) ; l'état précédent reste visible dans l'historique de conversation/commits antérieurs à ce round.
+
+Modifications (`src/v9/screens/Library.tsx`, `src/v9/screens/Templates.tsx`, `src/v9/components/Shared.tsx`, `src/v9.css`) :
+- Bibliothèque — icônes "Explorer par muscle" : remplace les silhouettes en simple contour par des silhouettes avec la zone ciblée en dégradé cyan→violet + halo, pour un rendu plus vivant, cohérent avec la maquette (qui montre des torses colorés, pas de simples contours).
+- Mes séances — remplace le bouton de suppression directe (×) par un menu "•••" (icône ajoutée au jeu partagé : `moreHorizontal`) ouvrant une confirmation avant suppression — plus sûr et fidèle au style de la maquette ; les 2 tests qui s'appuyaient sur une suppression en un clic sont mis à jour en conséquence (clic sur "•••" puis "Supprimer" dans la feuille d'options).
+- Éditeur de template : chaque ligne d'exercice affiche maintenant sa vignette réelle (auparavant texte seul).
+- Bouton "+ Ajouter un exercice" : bordure en dégradé cyan→violet (au lieu d'un contour plat) ; le texte du bouton contient désormais une icône "+" (le sélecteur de test `addExercise` dans `templates.spec.ts`, utilisé par 7 tests, ciblait le texte littéral "+ AJOUTER UN EXERCICE" et a dû être mis à jour vers un sélecteur de classe `.v106AddExercise`).
+
+| Critère | Statut | Preuve |
+|---|---|---|
+| Icônes "Explorer par muscle" vivantes (dégradé + halo) | PASS | `after/bibliotheque/bibliotheque.png` |
+| Menu "•••" au lieu d'un bouton de suppression directe | PASS | `after/messeances/messeances.png` |
+| Vignettes réelles dans l'éditeur de template | PASS | `after/messeances/messeances-editor.png` (vignettes vides pour certaines lignes : réseau YouTube bloqué dans ce sandbox, pas un bug — voir limitations) |
+| Préservation données/fonctions | PASS | 162/162 tests verts |
+| Build/lint | PASS | build propre, 0 erreur lint |
+| Capture "avant" de cet incrément | NON FAIT | oubli de process, voir ci-dessus |
+| Onglet "Programmes" à côté de "Mes templates" (présent dans la maquette) | NON FAIT, délibérément | aucune fonctionnalité "Programmes" n'existe dans le modèle de données actuel ; ajouter un onglet qui ne ferait rien violerait le principe du projet contre les affordances non fonctionnelles — signalé plutôt que simulé |

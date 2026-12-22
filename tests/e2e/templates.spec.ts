@@ -15,7 +15,7 @@ const createTemplate = async (page: import('@playwright/test').Page, name: strin
 }
 
 const addExercise = async (page: import('@playwright/test').Page, group: string, name: string) => {
-  await page.locator('button', { hasText: '+ AJOUTER UN EXERCICE' }).click()
+  await page.locator('.v106AddExercise').click()
   await page.locator('.v94MuscleTabs button', { hasText: group }).click()
   await page.locator('.v9PickerList button', { hasText: name }).click()
 }
@@ -30,6 +30,7 @@ test.describe('Mes séances (V3 — templates transversaux)', () => {
     await page.locator('button', { hasText: 'ENREGISTRER' }).click()
     await page.locator('.v9TitleBar button', { hasText: '‹' }).click()
     await page.locator('.v9TemplateDelete').last().click()
+    await page.locator('.v105OptionsList button', { hasText: 'Supprimer' }).click()
     expect(errors).toEqual([])
   })
 
@@ -104,6 +105,7 @@ test.describe('Mes séances (V3 — templates transversaux)', () => {
     await openTemplates(page)
     const before = await page.locator('.v9TemplateRow').count()
     await page.locator('.v9TemplateDelete').first().click()
+    await page.locator('.v105OptionsList button', { hasText: 'Supprimer' }).click()
     await expect(page.locator('.v9TemplateRow')).toHaveCount(before - 1)
   })
 
