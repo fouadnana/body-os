@@ -70,10 +70,10 @@ function FicheExercice({entry,isFavorite,onToggleFavorite,close}:{entry:LibraryE
   </div>
 
   {tab==='infos'&&<div className="v106FicheTab">
-   <div className="v106Prescription"><span><small>ZONE REPS</small><b>{entry.reps}</b></span><span><small>RIR CIBLE</small><b>{entry.rir}</b></span><span><small>REPOS</small><b>{entry.rest}</b></span></div>
+   <div className="v106Prescription"><span><Icon name="chart" size={14}/><small>ZONE REPS</small><b>{entry.reps}</b></span><span><Icon name="flame" size={14}/><small>RIR CIBLE</small><b>{entry.rir}</b></span><span><Icon name="moon" size={14}/><small>REPOS</small><b>{entry.rest}</b></span></div>
 
    <section className="v106Progression">
-    <header><b>PROGRESSION (SUGGESTION)</b></header>
+    <header><Icon name="flash" size={13}/><b>PROGRESSION (SUGGESTION)</b></header>
     {!lastPast
      ?<p className="v94NoData">Pas encore de série enregistrée pour cet exercice — ta première séance servira de référence.</p>
      :!progression

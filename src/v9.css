@@ -289,24 +289,13 @@ body{
 .v9HistoryRows div{padding:10px 11px;border-radius:10px}
 
 /* Nutrition */
-.v9NutritionHero{
-  min-height:0;
-  grid-template-columns:auto 1fr;
-  gap:18px;
+.v9NutriDash{
+  display:flex;align-items:center;gap:18px;
   padding:13px 10px;
   border:1px solid var(--line);border-radius:18px;
   background:rgba(24,38,62,.55);
   margin-bottom:4px;
 }
-.v9MacroRing{
-  width:92px;height:92px;
-  background:
-    radial-gradient(circle at center,#1f2f48 0 49%,transparent 50%),
-    conic-gradient(#7ce6e3 0 30%,#73cfd2 30% 50%,#c6ee53 50% 75%,#f2b760 75% 100%);
-}
-.v9MacroRing b{font-size:16px;font-weight:650}
-.v9MacroRing small{font-size:7px}
-.v9MacroLegend p{margin:8px 0}
 .v9MealList h3{font-size:9px}
 .v9MealList button{height:66px}
 .v9MealList button>span{width:87px}
@@ -1809,10 +1798,13 @@ body{
 .v106Prescription b{font-size:11px;color:var(--c-ecffff)}
 .v106FicheTags{display:flex;gap:8px;margin:10px 0}
 .v106FicheTags span{font-size:9px;color:var(--c-98b1b7);text-transform:uppercase;letter-spacing:.04em;padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(24,38,62,.5)}
+.v106FicheTags span:first-child{border:1px solid transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(135deg,var(--cyan),var(--accent2)) border-box;color:var(--c-dff)}
+.v106Prescription span .v9Icon{color:var(--cyan);margin-bottom:2px}
 .v106FicheTab{padding-top:10px}
 .v106Progression{margin-top:14px;padding:12px 14px;border-radius:13px;border:1px solid var(--line);background:rgba(24,38,62,.55)}
-.v106Progression header{margin-bottom:6px}
+.v106Progression header{margin-bottom:6px;display:flex;align-items:center;gap:6px}
 .v106Progression header b{font-size:10px;letter-spacing:.04em;color:var(--accent2)}
+.v106Progression header .v9Icon{color:var(--accent2)}
 .v106Progression p{font-size:11px;line-height:1.6;color:var(--c-dff)}
 .v106Progression .v9Load{margin-top:8px}
 .v106FicheActions{display:flex;gap:8px;margin-top:10px}

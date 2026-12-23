@@ -91,6 +91,11 @@ export function Nutrition({setScreen}:{setScreen:(s:Screen)=>void}){
  const trendForTab=trendRange==='week'?weekPoints:monthPoints
  const avgKcal=trendForTab.length?Math.round(trendForTab.reduce((s,p)=>s+p.kcal,0)/trendForTab.length):null
  const avgDeltaVsTarget=avgKcal!=null?avgKcal-settings.calories:null
+ const consumedTotals=mealState.reduce((acc,m)=>({kcal:acc.kcal+m.kcal,protein:acc.protein+m.protein,carbs:acc.carbs+m.carbs,fat:acc.fat+m.fat}),{kcal:0,protein:0,carbs:0,fat:0})
+ const kcalPct=Math.max(0,Math.min(100,Math.round(consumedTotals.kcal/settings.calories*100)))
+ const proteinPct=Math.max(0,Math.min(100,Math.round(consumedTotals.protein/settings.protein*100)))
+ const carbsPct=Math.max(0,Math.min(100,Math.round(consumedTotals.carbs/settings.carbs*100)))
+ const fatPct=Math.max(0,Math.min(100,Math.round(consumedTotals.fat/settings.fat*100)))
 
  const saveSettings=()=>{
    setSettings(draft); setSettingsOpen(false); setToast('Réglages enregistrés')
@@ -130,12 +135,22 @@ export function Nutrition({setScreen}:{setScreen:(s:Screen)=>void}){
    <button className="v93Dots" onClick={()=>{setDraft(settings);setSettingsOpen(true)}}>•••</button>
   </header>
 
-  <section className="v9NutritionHero">
-   <div className="v9MacroRing"><b>{settings.calories.toLocaleString('fr-FR')}</b><small>kcal cibles</small></div>
-   <div className="v9MacroLegend">
-    <p><i></i><span>PROTÉINES</span><b>{settings.protein} g</b></p>
-    <p><i></i><span>GLUCIDES</span><b>{settings.carbs} g</b></p>
-    <p><i></i><span>LIPIDES</span><b>{settings.fat} g</b></p>
+  <section className="v9NutriDash">
+   <div className="v108Ring">
+    <svg width="112" height="112" viewBox="0 0 96 96">
+     <circle cx="48" cy="48" r="42" fill="none" stroke="rgba(255,255,255,.07)" strokeWidth="7"/>
+     <circle cx="48" cy="48" r="42" fill="none" stroke="url(#v9NutriRingGrad)" strokeWidth="7" strokeLinecap="round"
+      strokeDasharray={`${2*Math.PI*42*kcalPct/100} ${2*Math.PI*42}`} transform="rotate(-90 48 48)"/>
+     <defs><linearGradient id="v9NutriRingGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stopColor="#00E5C7"/><stop offset="1" stopColor="#7C3AED"/>
+     </linearGradient></defs>
+    </svg>
+    <div className="v108RingText"><b>{consumedTotals.kcal.toLocaleString('fr-FR')}</b><small>/ {settings.calories.toLocaleString('fr-FR')} kcal</small></div>
+   </div>
+   <div className="v108Macros">
+    <p><span><i className="prot"/>PROTÉINES</span><b>{Math.round(consumedTotals.protein)} / {settings.protein} g</b><em><i style={{width:`${proteinPct}%`}}/></em></p>
+    <p><span><i className="carb"/>GLUCIDES</span><b>{Math.round(consumedTotals.carbs)} / {settings.carbs} g</b><em><i style={{width:`${carbsPct}%`}}/></em></p>
+    <p><span><i className="fat"/>LIPIDES</span><b>{Math.round(consumedTotals.fat)} / {settings.fat} g</b><em><i style={{width:`${fatPct}%`}}/></em></p>
    </div>
   </section>
 

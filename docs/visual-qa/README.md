@@ -93,3 +93,24 @@ Modifications (`src/v9/screens/Library.tsx`, `src/v9/screens/Templates.tsx`, `sr
 | Build/lint | PASS | build propre, 0 erreur lint |
 | Capture "avant" de cet incrément | NON FAIT | oubli de process, voir ci-dessus |
 | Onglet "Programmes" à côté de "Mes templates" (présent dans la maquette) | NON FAIT, délibérément | aucune fonctionnalité "Programmes" n'existe dans le modèle de données actuel ; ajouter un onglet qui ne ferait rien violerait le principe du projet contre les affordances non fonctionnelles — signalé plutôt que simulé |
+
+## Incrément 4 — Fiche exercice / Nutrition
+
+Captures "avant" dans `before/fiche/` et `before/nutrition/`, "après" dans `after/fiche/` et `after/nutrition/`.
+
+Modifications (`src/v9/screens/Library.tsx`, `src/v9/screens/Nutrition.tsx`, `src/v9/components/Shared.tsx`, `src/v9.css`, `tests/e2e/nutrition.spec.ts`) :
+- Fiche exercice — tag muscle principal (ex. "PECTORAUX") en pastille dégradé cyan→violet, comme le tag de groupe déjà posé sur l'écran Séance (cohérence inter-écrans) ; icônes ajoutées sur les 3 cartes ZONE REPS / RIR CIBLE / REPOS ; icône "éclair" (nouvelle icône partagée `flash`) devant "PROGRESSION (SUGGESTION)".
+- Nutrition — l'anneau héros passe de "kcal cibles" seul (juste l'objectif, sans donnée réelle) à un anneau en arc dégradé cyan→violet affichant **consommé / objectif** (`2170 / 2600 kcal`, calculé en sommant les repas réels de la journée, technique SVG identique à l'anneau de Today), avec 3 barres de progression Protéines/Glucides/Lipides (consommé/objectif + barre remplie), remplaçant le donut conique à quadrants fixes. C'est à la fois un gain de fidélité visuelle (se rapproche de l'anneau "2180/2400 kcal" de la maquette) et de justesse : l'ancien anneau n'affichait que l'objectif, jamais ce qui avait été réellement mangé.
+- `.v9MacroRing`/`.v9MacroLegend`/`.v9NutritionHero` (CSS et sélecteurs de test) devenus morts après ce changement ont été supprimés/renommés plutôt que laissés en double ; 4 assertions dans `nutrition.spec.ts` mises à jour (`.v108Ring` pour la présence de l'anneau, `.v108RingText small` pour lire l'objectif kcal après modification des réglages — il est maintenant affiché en petit sous le nombre consommé, plus dans le `<b>` principal).
+
+| Critère | Statut | Preuve |
+|---|---|---|
+| Tag muscle en dégradé (Fiche exercice) | PASS | `after/fiche/fiche-infos.png` |
+| Icônes sur cartes ZONE REPS/RIR/REPOS + icône "PROGRESSION" | PASS | `after/fiche/fiche-infos.png` |
+| Anneau Nutrition : dégradé + donnée réelle consommé/objectif | PASS | `after/nutrition/nutrition-repas.png` (2170/2600 kcal, somme réelle des repas du jour) |
+| Barres de progression par macro (au lieu de simples chiffres) | PASS | `after/nutrition/nutrition-repas.png` |
+| Préservation données/fonctions | PASS | 162/162 tests verts |
+| Build/lint | PASS | build propre, 0 erreur lint |
+| Navigation de date "‹ Aujourd'hui ›" (maquette Nutrition) | NON FAIT, délibérément | aucune fonctionnalité de saisie/consultation multi-jour des repas n'existe dans le modèle actuel (un seul jour de repas stocké) ; une flèche qui ne changerait rien serait une fausse affordance |
+| Coche "repas déjà mangé" par ligne (maquette Nutrition) | NON FAIT, délibérément | aucun état "repas consommé" n'existe dans le modèle de données (les repas listés sont le plan du jour, pas un journal coché un par un) ; l'ajouter aurait exigé une nouvelle fonctionnalité de suivi hors du périmètre d'un passage visuel |
+| Écran "Historique" de la Fiche exercice retravaillé visuellement | NON FAIT | hors scope de ce round (se concentre sur l'onglet Infos, déjà le plus visible et le plus proche de la maquette) |

@@ -8,7 +8,7 @@ import { readTemplates } from '../storage'
 // Jeu d'icônes SVG partagé (remplace les anciens glyphes Unicode ◇ ♜ ✣ ♧
 // utilisés comme icônes de substitution) — traits `currentColor`, cohérent
 // avec le style de la maquette V3.
-export type IconName='home'|'dumbbell'|'fork'|'chart'|'user'|'search'|'star'|'chevronLeft'|'chevronRight'|'play'|'settings'|'bell'|'plus'|'grid'|'list'|'check'|'footsteps'|'moon'|'heartPulse'|'flame'|'moreHorizontal'
+export type IconName='home'|'dumbbell'|'fork'|'chart'|'user'|'search'|'star'|'chevronLeft'|'chevronRight'|'play'|'settings'|'bell'|'plus'|'grid'|'list'|'check'|'footsteps'|'moon'|'heartPulse'|'flame'|'moreHorizontal'|'flash'
 const ICON_PATHS:Record<IconName,string>={
  home:'M12 3.5 4 9.5V20h5v-6h6v6h5V9.5Z',
  dumbbell:'M4 10v4M2 9v6M7 7v10M17 7v10M22 9v6M20 10v4M9 12h6',
@@ -31,8 +31,9 @@ const ICON_PATHS:Record<IconName,string>={
  heartPulse:'M12 20s-7-4.3-9.3-8.7C1.3 8 3 5 6.2 5c2 0 3.3 1.1 3.8 2.1C10.5 6.1 11.8 5 13.8 5 17 5 18.7 8 17.3 11.3 15 15.7 12 20 12 20ZM5 11h3l1.5-3L11 15l1.5-4H15',
  flame:'M12 2c1 3-2 4-2 7a4 4 0 0 0 8 0c1.5 1.5 2 3.5 2 5a8 8 0 1 1-16 0c0-4 3-6 4-9 .5 1 1 2 1 3 1-2 2-4 3-6Z',
  moreHorizontal:'M3.2 12a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 1 0 -3.6 0M10.2 12a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 1 0 -3.6 0M17.2 12a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 1 0 -3.6 0',
+ flash:'M13 2 4 14h6l-1 8 9-12h-6Z',
 }
-const ALWAYS_FILLED:Partial<Record<IconName,true>>={play:true,home:true,moreHorizontal:true}
+const ALWAYS_FILLED:Partial<Record<IconName,true>>={play:true,home:true,moreHorizontal:true,flash:true}
 export function Icon({name,size=20,filled}:{name:IconName,size?:number,filled?:boolean}){
  const useFill=ALWAYS_FILLED[name]||(name==='star'&&filled)
  return <svg className="v9Icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
