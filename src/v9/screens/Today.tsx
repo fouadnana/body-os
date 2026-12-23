@@ -123,7 +123,7 @@ export function Today({setScreen}:{setScreen:(s:Screen)=>void}){
        <stop offset="0" stopColor="#00E5C7"/><stop offset="1" stopColor="#7C3AED"/>
       </linearGradient></defs>
      </svg>
-     <div className="v108RingText"><b>{consumedKcal.toLocaleString('fr-FR')}</b><small>/ {nutrition.settings.calories.toLocaleString('fr-FR')} kcal</small></div>
+     <div className="v108RingText"><Icon name="flame" size={16}/><b>{consumedKcal.toLocaleString('fr-FR')}</b><small>/ {nutrition.settings.calories.toLocaleString('fr-FR')} kcal</small></div>
     </div>
     <div className="v108Macros">
      <p><span><i className="prot"/>PROTÉINES</span><b>{consumedProtein} / {nutrition.settings.protein} g</b><em><i style={{width:`${proteinPct}%`}}/></em></p>

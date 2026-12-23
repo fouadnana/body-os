@@ -8,7 +8,7 @@ test.describe('Today', () => {
     await expect(page.locator('.v104Today')).toBeVisible()
     await expect(page.locator('.v9Bottom button')).toHaveCount(5)
     await expect(page.locator('.v108Week > div')).toHaveCount(7)
-    await expect(page.locator('.v108Ring svg')).toBeVisible()
+    await expect(page.locator('.v108Ring > svg')).toBeVisible()
     expect(errors).toEqual([])
   })
 

@@ -1652,6 +1652,7 @@ body{
 .v108Ring svg{transform:rotate(0deg)}
 .v108Ring circle{transition:stroke-dasharray .6s ease}
 .v108RingText{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.v108RingText .v9Icon{color:var(--cyan);margin-bottom:2px}
 .v108RingText b{font-size:19px;font-weight:700;letter-spacing:-.01em}
 .v108RingText small{font-size:8px;color:#9fbac0;margin-top:2px}
 .v108Macros{flex:1;display:grid;gap:11px}
@@ -1798,7 +1799,7 @@ body{
 .v106Prescription b{font-size:11px;color:var(--c-ecffff)}
 .v106FicheTags{display:flex;gap:8px;margin:10px 0}
 .v106FicheTags span{font-size:9px;color:var(--c-98b1b7);text-transform:uppercase;letter-spacing:.04em;padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(24,38,62,.5)}
-.v106FicheTags span:first-child{border:1px solid transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(135deg,var(--cyan),var(--accent2)) border-box;color:var(--c-dff)}
+.v106FicheTagsGrad span{border:1px solid transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(135deg,var(--cyan),var(--accent2)) border-box;color:var(--c-dff)}
 .v106Prescription span .v9Icon{color:var(--cyan);margin-bottom:2px}
 .v106FicheTab{padding-top:10px}
 .v106Progression{margin-top:14px;padding:12px 14px;border-radius:13px;border:1px solid var(--line);background:rgba(24,38,62,.55)}
@@ -1808,6 +1809,7 @@ body{
 .v106Progression p{font-size:11px;line-height:1.6;color:var(--c-dff)}
 .v106Progression .v9Load{margin-top:8px}
 .v106FicheActions{display:flex;gap:8px;margin-top:10px}
+.v106FicheActions button{display:flex;align-items:center;justify-content:center;gap:6px}
 .v106FicheActions button{flex:1;height:40px;border-radius:10px}
 .v106FicheActions .v9Outline{border:1px solid var(--line);background:none;color:var(--c-dff)}
 .v106Execution{margin-top:14px}

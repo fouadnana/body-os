@@ -10,7 +10,7 @@ import {
  readJSON, readNutritionDaily, todayISO, writeJSON,
 } from '../storage'
 import { computeMacros, fmtHistoryDate, mealDetails } from '../utils'
-import { Toast } from '../components/Shared'
+import { Icon, Toast } from '../components/Shared'
 
 function QuickAddMealSheet({close,onAdd}:{close:()=>void,onAdd:(meal:Meal)=>void}){
  const [name,setName]=useState('')
@@ -145,7 +145,7 @@ export function Nutrition({setScreen}:{setScreen:(s:Screen)=>void}){
       <stop offset="0" stopColor="#00E5C7"/><stop offset="1" stopColor="#7C3AED"/>
      </linearGradient></defs>
     </svg>
-    <div className="v108RingText"><b>{consumedTotals.kcal.toLocaleString('fr-FR')}</b><small>/ {settings.calories.toLocaleString('fr-FR')} kcal</small></div>
+    <div className="v108RingText"><Icon name="flame" size={16}/><b>{consumedTotals.kcal.toLocaleString('fr-FR')}</b><small>/ {settings.calories.toLocaleString('fr-FR')} kcal</small></div>
    </div>
    <div className="v108Macros">
     <p><span><i className="prot"/>PROTÉINES</span><b>{Math.round(consumedTotals.protein)} / {settings.protein} g</b><em><i style={{width:`${proteinPct}%`}}/></em></p>

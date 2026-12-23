@@ -62,7 +62,7 @@ function FicheExercice({entry,isFavorite,onToggleFavorite,close}:{entry:LibraryE
    <img src={entry.img} onError={thumbFallback} draggable={false}/>
    <button onClick={e=>{e.stopPropagation();openVideo()}}>▶</button>
   </section>
-  <div className="v106FicheTags"><span>{entry.group}</span><span>{entry.equipment}</span></div>
+  <div className="v106FicheTags v106FicheTagsGrad"><span>{entry.group}</span><span>{entry.equipment}</span></div>
   <div className="v9Segments">
    <button className={tab==='infos'?'active':''} onClick={()=>setTab('infos')}>INFOS</button>
    <button className={tab==='muscles'?'active':''} onClick={()=>setTab('muscles')}>MUSCLES</button>
@@ -73,7 +73,7 @@ function FicheExercice({entry,isFavorite,onToggleFavorite,close}:{entry:LibraryE
    <div className="v106Prescription"><span><Icon name="chart" size={14}/><small>ZONE REPS</small><b>{entry.reps}</b></span><span><Icon name="flame" size={14}/><small>RIR CIBLE</small><b>{entry.rir}</b></span><span><Icon name="moon" size={14}/><small>REPOS</small><b>{entry.rest}</b></span></div>
 
    <section className="v106Progression">
-    <header><Icon name="flash" size={13}/><b>PROGRESSION (SUGGESTION)</b></header>
+    <header><Icon name="trendUp" size={13}/><b>PROGRESSION (SUGGESTION)</b></header>
     {!lastPast
      ?<p className="v94NoData">Pas encore de série enregistrée pour cet exercice — ta première séance servira de référence.</p>
      :!progression
@@ -81,11 +81,11 @@ function FicheExercice({entry,isFavorite,onToggleFavorite,close}:{entry:LibraryE
       :!editing?<>
        <p><small>DERNIÈRE FOIS</small> {lastPast.weight} kg × {lastPast.reps} {lastPast.rir!=null?`(RIR ${lastPast.rir})`:''} → <small>SUGGESTION</small> <b>{progression.weight} kg × {progression.reps}</b></p>
        <p className="v9ProgressionNote">💡 {progression.reason}</p>
-       <div className="v106FicheActions"><button className="v9Primary" onClick={()=>applySuggestion({weight:progression.weight,reps:progression.reps,rir:progression.rir})}>APPLIQUER</button><button className="v9Outline" onClick={()=>{setDraft({weight:progression.weight,reps:progression.reps,rir:progression.rir});setEditing(true)}}>MODIFIER</button></div>
+       <div className="v106FicheActions"><button className="v9Primary" onClick={()=>applySuggestion({weight:progression.weight,reps:progression.reps,rir:progression.rir})}><Icon name="check" size={13}/> APPLIQUER</button><button className="v9Outline" onClick={()=>{setDraft({weight:progression.weight,reps:progression.reps,rir:progression.rir});setEditing(true)}}><Icon name="pencil" size={13}/> MODIFIER</button></div>
       </>:<>
        <div className="v9Load"><button onClick={()=>setDraft(d=>({...d,weight:Math.max(0,d.weight-2.5)}))}>−</button><b>{draft.weight}</b><em>KG</em><button onClick={()=>setDraft(d=>({...d,weight:d.weight+2.5}))}>+</button></div>
        <div className="v9SetMeta"><span><small>RÉPÉTITIONS</small><div className="v9RirStepper"><button onClick={()=>setDraft(d=>({...d,reps:Math.max(1,d.reps-1)}))}>−</button><b>{draft.reps}</b><button onClick={()=>setDraft(d=>({...d,reps:d.reps+1}))}>+</button></div></span><span><small>RIR</small><div className="v9RirStepper"><button onClick={()=>setDraft(d=>({...d,rir:Math.max(0,d.rir-1)}))}>−</button><b>{draft.rir}</b><button onClick={()=>setDraft(d=>({...d,rir:Math.min(5,d.rir+1)}))}>+</button></div></span></div>
-       <div className="v106FicheActions"><button className="v9Primary" onClick={()=>applySuggestion(draft)}>APPLIQUER</button><button onClick={()=>setEditing(false)}>ANNULER</button></div>
+       <div className="v106FicheActions"><button className="v9Primary" onClick={()=>applySuggestion(draft)}><Icon name="check" size={13}/> APPLIQUER</button><button onClick={()=>setEditing(false)}>ANNULER</button></div>
       </>}
    </section>
 

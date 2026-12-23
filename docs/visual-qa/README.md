@@ -114,3 +114,32 @@ Modifications (`src/v9/screens/Library.tsx`, `src/v9/screens/Nutrition.tsx`, `sr
 | Navigation de date "‹ Aujourd'hui ›" (maquette Nutrition) | NON FAIT, délibérément | aucune fonctionnalité de saisie/consultation multi-jour des repas n'existe dans le modèle actuel (un seul jour de repas stocké) ; une flèche qui ne changerait rien serait une fausse affordance |
 | Coche "repas déjà mangé" par ligne (maquette Nutrition) | NON FAIT, délibérément | aucun état "repas consommé" n'existe dans le modèle de données (les repas listés sont le plan du jour, pas un journal coché un par un) ; l'ajouter aurait exigé une nouvelle fonctionnalité de suivi hors du périmètre d'un passage visuel |
 | Écran "Historique" de la Fiche exercice retravaillé visuellement | NON FAIT | hors scope de ce round (se concentre sur l'onglet Infos, déjà le plus visible et le plus proche de la maquette) |
+
+## Comparaison rigoureuse finale (les 6 écrans de la maquette recomposés)
+
+Suite à la question directe "On est iso maquette ?", nouvelle comparaison pixel par pixel en recomposant les 6 panneaux de la maquette originale (`m-today.png`, `m-workout.png`, `m-biblio.png`, `m-messeances.png`, `m-fiche.png`, `m-nutrition.png`, générés depuis l'image source) contre des captures fraîches de chaque écran. Réponse honnête : **non, pas encore iso-pixel** — 4 écarts précis trouvés et corrigés dans ce round, et 4 écarts restants qui ne peuvent pas être corrigés sans arbitrage ou nouvelles ressources.
+
+**Corrigés ce round** (`src/v9/screens/Today.tsx`, `src/v9/screens/Nutrition.tsx`, `src/v9/screens/Library.tsx`, `src/v9/components/Shared.tsx`) :
+- L'anneau calories (Today **et** Nutrition) n'avait pas l'icône flamme centrée au-dessus du chiffre, présente dans la maquette sur les deux écrans → ajoutée (icône partagée, un seul changement CSS profite aux deux écrans).
+- Fiche exercice : seul le premier tag (muscle) était en dégradé, le second (équipement) restait en contour plat — la maquette traite les deux de façon identique → les deux sont maintenant en dégradé.
+- Fiche exercice : l'icône devant "PROGRESSION (SUGGESTION)" était un éclair (`flash`), la maquette montre une flèche de tendance montante → remplacée par une nouvelle icône partagée `trendUp`.
+- Fiche exercice : les boutons "APPLIQUER" et "MODIFIER" n'avaient pas d'icône, la maquette montre une coche devant "Appliquer" et un crayon devant "Modifier" → icônes ajoutées (nouvelle icône partagée `pencil`).
+
+| Critère | Statut | Preuve |
+|---|---|---|
+| Icône flamme dans l'anneau (Today + Nutrition) | PASS | `after/today/today-flame-icon.png` |
+| Tags Fiche exercice tous en dégradé | PASS | `after/fiche/fiche-infos.png` |
+| Icône tendance sur "Progression" | PASS | `after/fiche/fiche-progression-icons.png` |
+| Icônes coche/crayon sur Appliquer/Modifier | PASS | `after/fiche/fiche-progression-icons.png` |
+| Préservation données/fonctions | PASS | 162/162 tests verts (1 test cassé par l'ajout de l'icône flamme dans l'anneau — sélecteur `.v108Ring svg` devenu ambigu avec 2 svg imbriqués — corrigé en `.v108Ring > svg`) |
+
+**Écarts confirmés et non corrigés** (constatés en recomposant la maquette à haute fidélité, pas de spéculation) :
+
+| Écart | Écran | Pourquoi non corrigé |
+|---|---|---|
+| Icônes "Explorer par muscle" : la maquette utilise des photos de torse réelles avec traitement colorimétrique (pas des icônes vectorielles) | Bibliothèque | Aucune photo réelle disponible localement ; en fabriquer une fausse violerait la consigne "ressources locales réelles, jamais de simulation". Mon rendu (silhouette vectorielle + zone ciblée en dégradé) reste le meilleur compromis réalisable sans nouvel asset — à rouvrir si des photos réelles sont fournies |
+| Icône de template (Mes séances) sur un fond carré dégradé plein, la maquette montre une icône nue sans fond | Mes séances | Choix assumé : un fond uni plat irait à l'encontre de la consigne de la mission ("éviter l'aspect tableau de bord admin, dépouillé") ; à confirmer si la fidélité stricte à la maquette doit primer ici |
+| 3ᵉ tag "Multi-articulaire" (type d'exercice : mono/multi-articulaire) absent | Fiche exercice | Cette donnée n'existe pas dans le modèle (`LibraryEntry` n'a que `group` et `equipment`) ; l'ajouter demanderait de qualifier les 44 exercices un par un — hors périmètre d'un passage visuel, signalé plutôt que fait à moitié |
+| Barres de progression par macro au lieu de la ligne compacte icône+valeur de la maquette | Today, Nutrition | Déviation assumée et déjà validée : le brief de mission demande explicitement des "barres de progression distinctes par macro", ce qui prime sur le pixel exact de la maquette quand les deux divergent |
+
+Les écarts déjà documentés plus haut (navigation de date, coche repas mangé, onglet Programmes, écran Historique) restent inchangés.
