@@ -143,3 +143,19 @@ Suite à la question directe "On est iso maquette ?", nouvelle comparaison pixel
 | Barres de progression par macro au lieu de la ligne compacte icône+valeur de la maquette | Today, Nutrition | Déviation assumée et déjà validée : le brief de mission demande explicitement des "barres de progression distinctes par macro", ce qui prime sur le pixel exact de la maquette quand les deux divergent |
 
 Les écarts déjà documentés plus haut (navigation de date, coche repas mangé, onglet Programmes, écran Historique) restent inchangés.
+
+## Incrément 5 — correction des 3 écarts restants sur demande explicite ("corrige, il faut que ça ressemble à la maquette")
+
+Les 3 écarts jugés "non corrigeables sans arbitrage" ci-dessus ont été tranchés en faveur de la fidélité stricte à la maquette, sur instruction explicite de l'utilisateur :
+
+- **Bibliothèque** (`src/v9/screens/Library.tsx`, `src/v9.css`) : les icônes "Explorer par muscle" passent d'un style ligne fine quasi transparente à des tuiles carrées pleines en dégradé cyan→violet (comme des cartes), avec une silhouette corporelle pleine (pas juste un contour) et la zone musculaire ciblée en blanc lumineux — beaucoup plus proche de l'impression "carte colorée" de la maquette. Vraie limite non contournée : la maquette utilise des photos réelles de torse (duotone), impossibles à reproduire sans ressources photo (aucune disponible localement, en fabriquer de fausses violerait la consigne anti-simulation) — ceci reste donc une approximation vectorielle assumée, pas une copie pixel.
+- **Mes séances** (`src/v9.css`) : l'icône de template perd son fond carré en dégradé plein, remplacé par une icône nue cyan comme dans la maquette.
+- **Fiche exercice** (`src/v9/screens/Library.tsx`) : ajout d'un 3ᵉ tag dérivé d'une donnée réelle déjà existante (`entry.secondary`) — `Isolation` si l'exercice n'a pas de muscle secondaire (`secondary==='—'`), `Multi-articulaire` sinon. C'est une étiquette dérivée honnêtement de la donnée biomécanique déjà présente (pas une valeur inventée), cohérente avec le concept de la maquette ("Multi-articulaire" pour Développé couché barre, un mouvement composé).
+
+| Critère | Statut | Preuve |
+|---|---|---|
+| Tuiles "Explorer par muscle" en cartes dégradé pleines | PASS | `after/bibliotheque/bibliotheque-tiles.png` |
+| Icône Mes séances nue (sans fond carré) | PASS | `after/messeances/messeances-bare-icon.png` |
+| 3ᵉ tag Fiche exercice (Isolation/Multi-articulaire) | PASS | `after/fiche/fiche-3tags.png` |
+| Préservation données/fonctions | PASS | 162/162 tests verts, build/lint propres |
+| Icônes muscle = vraies photos (comme la maquette) | NON FAIT, limite réelle | aucune photo locale disponible ; fabriquer de fausses photos violerait la consigne du projet contre la simulation de ressources inexistantes |

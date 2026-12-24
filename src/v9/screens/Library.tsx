@@ -21,20 +21,15 @@ const MUSCLE_HIGHLIGHT:Record<SessionGroup,string>={
  'L5-S1':'M22 38h16v10H22Z',
 }
 function MuscleIcon({group}:{group:SessionGroup}){
- const gid=`v107mi-${group.replace(/[^a-zA-Z0-9]/g,'')}`
- return <svg width="34" height="40" viewBox="0 0 60 80" aria-hidden="true">
-  <defs>
-   <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stopColor="var(--cyan)"/>
-    <stop offset="1" stopColor="var(--accent2)"/>
-   </linearGradient>
-  </defs>
-  <circle cx="30" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="2" opacity=".45"/>
-  <path d="M20 20h20v28H20Z" fill="none" stroke="currentColor" strokeWidth="2" opacity=".45"/>
-  <path d="M20 48h8v26h-8ZM32 48h8v26h-8Z" fill="none" stroke="currentColor" strokeWidth="2" opacity=".45"/>
-  <path d="M12 22h7v20h-7ZM41 22h7v20h-7Z" fill="none" stroke="currentColor" strokeWidth="2" opacity=".45"/>
-  <path d={MUSCLE_HIGHLIGHT[group]} fill={`url(#${gid})`} style={{filter:`drop-shadow(0 0 3px var(--cyan))`}}/>
- </svg>
+ return <span className="v107MuscleTile">
+  <svg width="34" height="40" viewBox="0 0 60 80" aria-hidden="true">
+   <circle cx="30" cy="10" r="8" fill="rgba(6,14,26,.6)"/>
+   <path d="M20 20h20v28H20Z" fill="rgba(6,14,26,.6)"/>
+   <path d="M20 48h8v26h-8ZM32 48h8v26h-8Z" fill="rgba(6,14,26,.6)"/>
+   <path d="M12 22h7v20h-7ZM41 22h7v20h-7Z" fill="rgba(6,14,26,.6)"/>
+   <path d={MUSCLE_HIGHLIGHT[group]} fill="#fff" style={{filter:'drop-shadow(0 0 4px #fff)'}}/>
+  </svg>
+ </span>
 }
 
 function FicheExercice({entry,isFavorite,onToggleFavorite,close}:{entry:LibraryEntry,isFavorite:boolean,onToggleFavorite:()=>void,close:()=>void}){
@@ -62,7 +57,7 @@ function FicheExercice({entry,isFavorite,onToggleFavorite,close}:{entry:LibraryE
    <img src={entry.img} onError={thumbFallback} draggable={false}/>
    <button onClick={e=>{e.stopPropagation();openVideo()}}>▶</button>
   </section>
-  <div className="v106FicheTags v106FicheTagsGrad"><span>{entry.group}</span><span>{entry.equipment}</span></div>
+  <div className="v106FicheTags v106FicheTagsGrad"><span>{entry.group}</span><span>{entry.equipment}</span><span>{entry.secondary==='—'?'Isolation':'Multi-articulaire'}</span></div>
   <div className="v9Segments">
    <button className={tab==='infos'?'active':''} onClick={()=>setTab('infos')}>INFOS</button>
    <button className={tab==='muscles'?'active':''} onClick={()=>setTab('muscles')}>MUSCLES</button>

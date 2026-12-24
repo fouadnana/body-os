@@ -1577,7 +1577,7 @@ body{
 .v104Rappel{margin-top:4px;font-size:6px;letter-spacing:.06em;color:var(--c-b8ef4f);background:rgba(184,239,79,.14);border-radius:5px;padding:2px 6px}
 .v104Kpis button{font:inherit;cursor:pointer}
 .v104Kpis span{font-size:8px;color:#b5c5c8;margin-top:auto}
-.v9TemplateSelect .v9TemplateIcon{flex:0 0 auto!important;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;margin-right:12px;color:#0b1220;background:linear-gradient(145deg,var(--cyan),var(--accent2))}
+.v9TemplateSelect .v9TemplateIcon{flex:0 0 auto!important;width:38px;height:38px;display:grid;place-items:center;margin-right:12px;color:var(--cyan)}
 .v9ExerciseThumb{position:relative;width:64px;height:64px;flex:0 0 auto;border-radius:12px;overflow:hidden;border:1.5px solid transparent;background:linear-gradient(#141e31,#141e31) padding-box,linear-gradient(135deg,var(--cyan),var(--accent2)) border-box;box-shadow:0 0 14px rgba(0,229,199,.2);padding:0}
 .v9ExerciseThumb img{width:100%;height:100%;object-fit:cover}
 .v9ExerciseThumb i{position:absolute;inset:0;margin:auto;width:22px;height:22px;border-radius:50%;background:rgba(10,20,34,.65);color:#fff;display:grid;place-items:center;font-size:10px;font-style:normal}
@@ -1759,8 +1759,9 @@ body{
 .v107Explore>header{display:flex;align-items:center;margin-bottom:9px}
 .v107Explore>header b{font-size:10px;letter-spacing:.05em;color:#9fbac0}
 .v107ExploreGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.v107ExploreGrid button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px;border-radius:12px;border:1px solid var(--line);background:rgba(24,38,62,.45);color:var(--c-98b1b7)}
+.v107ExploreGrid button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;border:0;background:none;color:var(--c-98b1b7)}
 .v107ExploreGrid button small{font-size:7px;text-align:center;line-height:1.2}
+.v107MuscleTile{width:100%;aspect-ratio:1;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--accent2));box-shadow:0 4px 16px rgba(0,229,199,.18)}
 .v9LibFavFilter{display:flex;align-items:center;justify-content:center;gap:4px}
 .v9LibViewToggle button{display:flex;align-items:center;justify-content:center}
 .v9LibTabs{display:flex!important;overflow-x:auto;gap:6px!important;grid-template-columns:none!important;height:auto!important;border-bottom:1px solid rgba(185,240,241,.13);padding:0 0 7px!important;margin:2px 0 9px!important;scrollbar-width:none}
