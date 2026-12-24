@@ -289,24 +289,13 @@ body{
 .v9HistoryRows div{padding:10px 11px;border-radius:10px}
 
 /* Nutrition */
-.v9NutritionHero{
-  min-height:0;
-  grid-template-columns:auto 1fr;
-  gap:18px;
+.v9NutriDash{
+  display:flex;align-items:center;gap:18px;
   padding:13px 10px;
   border:1px solid var(--line);border-radius:18px;
   background:rgba(24,38,62,.55);
   margin-bottom:4px;
 }
-.v9MacroRing{
-  width:92px;height:92px;
-  background:
-    radial-gradient(circle at center,#1f2f48 0 49%,transparent 50%),
-    conic-gradient(#7ce6e3 0 30%,#73cfd2 30% 50%,#c6ee53 50% 75%,#f2b760 75% 100%);
-}
-.v9MacroRing b{font-size:16px;font-weight:650}
-.v9MacroRing small{font-size:7px}
-.v9MacroLegend p{margin:8px 0}
 .v9MealList h3{font-size:9px}
 .v9MealList button{height:66px}
 .v9MealList button>span{width:87px}
@@ -1589,16 +1578,20 @@ body{
 .v104Kpis button{font:inherit;cursor:pointer}
 .v104Kpis span{font-size:8px;color:#b5c5c8;margin-top:auto}
 .v9TemplateSelect .v9TemplateIcon{flex:0 0 auto!important;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;margin-right:12px;color:#0b1220;background:linear-gradient(145deg,var(--cyan),var(--accent2))}
-.v9ExerciseThumb{position:relative;width:64px;height:64px;flex:0 0 auto;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#141e31;padding:0}
+.v9ExerciseThumb{position:relative;width:64px;height:64px;flex:0 0 auto;border-radius:12px;overflow:hidden;border:1.5px solid transparent;background:linear-gradient(#141e31,#141e31) padding-box,linear-gradient(135deg,var(--cyan),var(--accent2)) border-box;box-shadow:0 0 14px rgba(0,229,199,.2);padding:0}
 .v9ExerciseThumb img{width:100%;height:100%;object-fit:cover}
 .v9ExerciseThumb i{position:absolute;inset:0;margin:auto;width:22px;height:22px;border-radius:50%;background:rgba(10,20,34,.65);color:#fff;display:grid;place-items:center;font-size:10px;font-style:normal}
-.v9ExerciseMuscles{font-size:10px;color:#9fbac0;margin:2px 0 10px}
+.v9GroupTag{display:inline-block;margin-top:6px;padding:4px 11px;border-radius:20px;font-size:9px;font-weight:650;letter-spacing:.03em;color:#0b1220;background:linear-gradient(135deg,var(--cyan),var(--accent2))}
+.v9ExerciseMuscles{font-size:10px;color:#9fbac0;margin:8px 0 10px}
 .v9ExerciseMuscles b{color:#cfe3e7;font-weight:600}
+.v93Prescription span{position:relative}
+.v93Prescription .v9Icon{color:var(--cyan);margin-bottom:4px}
 .v9SetsTable{border:1px solid var(--line);border-radius:16px;background:rgba(23,35,58,.5);padding:12px;margin-top:4px}
 .v9SetsHead{display:grid;grid-template-columns:24px 1fr 1fr 44px;gap:8px;font-size:7px;color:#8fa9b0;letter-spacing:.04em;padding:0 2px 8px}
 .v9TodaySets{margin-top:0;border:0;background:transparent;padding:0}
 .v9TodaySets>small{display:none}
 .v9TodaySets>div{grid-template-columns:24px 1fr 1fr 24px;padding:7px 2px;margin-top:0;border:0;border-bottom:1px solid rgba(255,255,255,.06)}
+.v9SetDone{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--accent2));color:#0b1220;box-shadow:0 0 8px rgba(0,229,199,.35)}
 .v9SetPanel{margin-top:8px;background:rgba(32,46,72,.6);border:1px solid rgba(126,240,238,.3);border-radius:12px;padding:10px}
 .v9SetPanel>small{font-size:7px}
 .v9SetRow{display:grid;grid-template-columns:20px 1fr 1fr 1fr;gap:8px;align-items:center;margin-top:4px}
@@ -1620,13 +1613,13 @@ body{
 .v107Greeting b{display:block;font-size:19px;font-family:var(--font-display);font-weight:800}
 .v107Greeting small{display:block;margin-top:4px;color:#9fbac0;font-size:11px}
 .v107Week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 14px 0}
-.v107Week>div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0;border-radius:12px;border:1px solid rgba(203,244,245,.12);background:rgba(24,38,62,.4)}
+.v107Week>div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0;border-radius:12px;border:0;background:transparent}
 .v107Week>div.today{border-color:var(--cyan)}
 .v107Week>div small{font-size:9px;color:#9fbac0;text-transform:uppercase}
 .v107Week>div span{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;color:#0b1220}
 .v107Week>div.today:not(.done) span{border:1px solid var(--cyan)}
 .v107Week>div.done span{background:var(--cyan)}
-.v107Dash{display:flex;align-items:center;gap:16px;margin:16px 14px 0;padding:14px;border:1px solid var(--line);border-radius:18px;background:rgba(24,38,62,.55)}
+.v107Dash{display:flex;align-items:center;gap:16px;margin:16px 14px 0;padding:14px;border:0;border-radius:18px;background:transparent}
 .v107Ring.v9MacroRing{width:92px;height:92px;flex:0 0 auto}
 .v107Ring.v9MacroRing b{font-size:16px}
 .v107Ring.v9MacroRing small{font-size:7px}
@@ -1638,22 +1631,63 @@ body{
 .v107Macros p span{font-size:8px;color:#9fbac0;letter-spacing:.04em}
 .v107Macros p b{font-size:11px;font-weight:650;white-space:nowrap}
 .v104NextSession{gap:10px}
-.v104NextSession .v107NextThumb{width:40px;height:40px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:rgba(14,26,46,.8);color:var(--cyan);flex:0 0 auto}
-.v104NextSession .v107NextThumb img{width:100%;height:100%;object-fit:cover}
+.v104NextSession .v107NextThumb{width:40px;height:40px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,var(--cyan),var(--accent2));color:#0b1220;flex:0 0 auto}
 .v104NextSession .v107NextText{flex:1;display:grid}
-.v104StatsRow{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 14px 0}
-.v104StatsRow button{height:52px;border-radius:14px;border:1px solid rgba(203,244,245,.18);background:rgba(24,38,62,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:inherit;color:inherit;cursor:pointer}
-.v104StatsRow small{font-size:7px;color:#a9bdc2;letter-spacing:.04em}
-.v104StatsRow b{font-size:13px;font-weight:650;color:#edfafa}
-.v104PlanCard{
-  width:calc(100% - 28px);margin:12px 14px 0;padding:12px 15px;
-  border:1px solid rgba(126,240,238,.4);border-radius:18px;
-  background:linear-gradient(90deg,rgba(11,24,44,.95),rgba(17,40,61,.85));
+.v108Mountain{position:absolute;top:0;left:0;right:0;height:160px;overflow:hidden;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 40%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 40%,transparent 100%)}
+.v108Mountain img{width:100%;height:100%;object-fit:cover;object-position:top center;opacity:.7}
+.v104Top,.v107Greeting,.v108Week,.v108Dash,.v108StatsRow,.v108PlanCard,.v104NextSession{position:relative;z-index:1}
+.v108Week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:16px 14px 0}
+.v108Week>div{display:flex;flex-direction:column;align-items:center;gap:8px;padding:4px 0}
+.v108Week>div small{font-size:9px;color:#8fa6ac;text-transform:uppercase;letter-spacing:.03em}
+.v108Week>div.today small{color:var(--cyan);font-weight:700}
+.v108Dot{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;color:#0b1220;border:1.5px solid rgba(255,255,255,.14)}
+.v108Week>div.done .v108Dot{width:auto;height:auto;border:0;background:none;color:var(--cyan);filter:drop-shadow(0 0 6px rgba(0,229,199,.55))}
+.v108Week>div.today:not(.done) .v108Dot{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,199,.16)}
+.v108Pulse{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 6px var(--cyan);animation:v108Pulse 1.8s ease-in-out infinite}
+@keyframes v108Pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.v108Pulse{animation:none}}
+
+.v108Dash{display:flex;align-items:center;gap:18px;margin:18px 14px 0;padding:6px 2px}
+.v108Ring{position:relative;width:112px;height:112px;flex:0 0 auto;filter:drop-shadow(0 0 14px rgba(0,229,199,.22))}
+.v108Ring svg{transform:rotate(0deg)}
+.v108Ring circle{transition:stroke-dasharray .6s ease}
+.v108RingText{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.v108RingText .v9Icon{color:var(--cyan);margin-bottom:2px}
+.v108RingText b{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.v108RingText small{font-size:8px;color:#9fbac0;margin-top:2px}
+.v108Macros{flex:1;display:grid;gap:11px}
+.v108Macros p{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:2px 8px;margin:0}
+.v108Macros p span{display:flex;align-items:center;gap:6px;font-size:8px;color:#9fbac0;letter-spacing:.05em}
+.v108Macros p i.prot,.v108Macros p i.carb,.v108Macros p i.fat{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.v108Macros p i.prot{background:var(--cyan)}
+.v108Macros p i.carb{background:var(--accent2)}
+.v108Macros p i.fat{background:var(--orange)}
+.v108Macros p b{font-size:11px;font-weight:650;white-space:nowrap;text-align:right}
+.v108Macros p em{grid-column:1/3;display:block;height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;font-style:normal}
+.v108Macros p em i{display:block;height:100%;border-radius:4px;background:var(--cyan);transition:width .5s ease}
+.v108Macros p:nth-child(2) em i{background:var(--accent2)}
+.v108Macros p:nth-child(3) em i{background:var(--orange)}
+
+.v108StatsRow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 14px 0}
+.v108StatsRow button{height:72px;border-radius:16px;border:1px solid rgba(203,244,245,.14);background:linear-gradient(155deg,rgba(28,44,70,.6),rgba(18,28,48,.5));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:inherit;color:var(--cyan);cursor:pointer}
+.v108StatsRow small{font-size:7px;color:#a9bdc2;letter-spacing:.04em;margin-top:2px}
+.v108StatsRow b{font-size:13px;font-weight:650;color:#edfafa}
+
+.v108PlanCard{
+  position:relative;overflow:hidden;
+  width:calc(100% - 28px);margin:18px 14px 0;padding:14px 16px;
+  border:1px solid rgba(126,240,238,.3);border-radius:18px;
+  background:linear-gradient(120deg,rgba(0,229,199,.1),rgba(124,58,237,.14));
   color:#edfafa;display:block;text-align:left;font:inherit;cursor:pointer;
 }
-.v104PlanCard small{display:block;font-size:7px;color:#9fbac0;letter-spacing:.04em}
-.v104PlanCard b{display:block;font-size:14px;margin-top:3px}
-.v104PlanCard span{display:block;font-size:9px;color:#9fbac0;margin-top:3px}
+.v108PlanWave{position:absolute;right:0;bottom:0;width:62%;height:70%;opacity:.8}
+.v108PlanCard>div{position:relative;z-index:1}
+.v108PlanCard small{display:block;font-size:7px;color:#9fbac0;letter-spacing:.04em}
+.v108PlanCard b{display:block;font-size:15px;margin-top:4px;font-family:var(--font-display)}
+.v108PlanCard span{display:block;font-size:9px;color:#9fbac0;margin-top:3px}
+.v108PlayGlow{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--accent2));color:#0b1220;box-shadow:0 0 16px rgba(0,229,199,.45)}
+.v108PlayGlow svg{transform:translateX(1px)}
+
 .v104NextSession{
   width:calc(100% - 28px);min-height:64px;margin:8px 14px 0;padding:8px 15px;
   border:1px solid rgba(203,244,245,.18);border-radius:16px;
@@ -1765,13 +1799,17 @@ body{
 .v106Prescription b{font-size:11px;color:var(--c-ecffff)}
 .v106FicheTags{display:flex;gap:8px;margin:10px 0}
 .v106FicheTags span{font-size:9px;color:var(--c-98b1b7);text-transform:uppercase;letter-spacing:.04em;padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(24,38,62,.5)}
+.v106FicheTagsGrad span{border:1px solid transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(135deg,var(--cyan),var(--accent2)) border-box;color:var(--c-dff)}
+.v106Prescription span .v9Icon{color:var(--cyan);margin-bottom:2px}
 .v106FicheTab{padding-top:10px}
 .v106Progression{margin-top:14px;padding:12px 14px;border-radius:13px;border:1px solid var(--line);background:rgba(24,38,62,.55)}
-.v106Progression header{margin-bottom:6px}
+.v106Progression header{margin-bottom:6px;display:flex;align-items:center;gap:6px}
 .v106Progression header b{font-size:10px;letter-spacing:.04em;color:var(--accent2)}
+.v106Progression header .v9Icon{color:var(--accent2)}
 .v106Progression p{font-size:11px;line-height:1.6;color:var(--c-dff)}
 .v106Progression .v9Load{margin-top:8px}
 .v106FicheActions{display:flex;gap:8px;margin-top:10px}
+.v106FicheActions button{display:flex;align-items:center;justify-content:center;gap:6px}
 .v106FicheActions button{flex:1;height:40px;border-radius:10px}
 .v106FicheActions .v9Outline{border:1px solid var(--line);background:none;color:var(--c-dff)}
 .v106Execution{margin-top:14px}
@@ -1797,7 +1835,7 @@ body{
 .v9TemplateSelect b{font-size:12px}
 .v9TemplateSelect em{font-style:normal;font-size:9px;color:var(--c-98b1b7)}
 .v9TemplateSelect i{font-style:normal;color:var(--cyan)}
-.v9TemplateDelete{flex:0 0 auto;width:42px;border-radius:13px;border:1px solid var(--line);background:rgba(24,38,62,.5);color:#d98a8a;font-size:17px}
+.v9TemplateDelete{flex:0 0 auto;width:42px;border-radius:13px;border:1px solid var(--line);background:rgba(24,38,62,.5);color:#9fbac0;display:grid;place-items:center}
 .v9TemplateBuilder{padding:4px 16px 18px}
 .v9TemplateNameLabel{display:block;font-size:8px;color:var(--c-9db6bc);margin-bottom:14px}
 .v9TemplateNameLabel input{display:block;width:100%;height:44px;margin-top:6px;border-radius:12px;border:1px solid var(--line);background:rgba(24,34,57,.6);color:var(--c-dff);font-size:12px;padding:0 12px}
@@ -1814,6 +1852,9 @@ body{
 .v106ExerciseRow.dragging{border-color:rgba(126,240,238,.55);box-shadow:inset 0 0 22px rgba(92,221,228,.08)}
 .v106Handle{flex:0 0 auto;width:30px;height:30px;border:0;background:none;color:var(--accent2);font-size:16px;cursor:grab}
 .v106ExerciseRow span{flex:1;display:grid;gap:3px;text-align:left}
+.v106ExerciseRow .v106RowThumb{flex:0 0 auto;width:38px;height:38px;border-radius:9px;overflow:hidden;background:#141e31}
+.v106ExerciseRow .v106RowThumb img{width:100%;height:100%;object-fit:cover}
+.v106AddExercise{display:flex;align-items:center;justify-content:center;gap:7px;border:1.5px solid transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(135deg,var(--cyan),var(--accent2)) border-box;color:var(--c-dff);border-radius:14px}
 .v106ExerciseRow b{font-size:12px;color:var(--c-eef8f8)}
 .v106ExerciseRow em{font-style:normal;font-size:9px;color:var(--c-98b1b7)}
 .v106RemoveExercise{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:rgba(24,38,62,.5);color:#d98a8a;font-size:15px}

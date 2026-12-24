@@ -7,7 +7,7 @@ import type { Screen, SessionGroup, TemplateExerciseRef, WorkoutTemplate } from 
 import { estimateTemplateMinutes, exerciseLibrary, sessionGroups } from '../data'
 import { newTemplateId, readTemplates, writeTemplates } from '../storage'
 import { thumbFallback } from '../utils'
-import { Icon } from '../components/Shared'
+import { Icon, OptionsSheet } from '../components/Shared'
 
 function ExercisePickerSheet({exclude,close,onPick}:{exclude:TemplateExerciseRef[],close:()=>void,onPick:(ref:TemplateExerciseRef)=>void}){
  const [group,setGroup]=useState<SessionGroup|'Tous'>('Tous')
@@ -86,12 +86,13 @@ function TemplateEditor({tpl,close,onRename,onReorder,onRemoveExercise,onAddExer
   <div className="v106EditorList" ref={listRef}>
    {tpl.exercises.map((r,i)=><div key={`${r.group}::${r.name}`} data-row className={`v106ExerciseRow${dragIndex===i?' dragging':''}`}>
     <button className="v106Handle" aria-label={`Réordonner ${r.name}`} onPointerDown={e=>onHandleDown(i,e)} onPointerUp={onHandleUp} onPointerCancel={onHandleUp}>⠿</button>
+    {resolved[i]&&<span className="v106RowThumb"><img src={resolved[i]!.img} onError={thumbFallback} alt=""/></span>}
     <span><b>{r.name}</b><em>{resolved[i]?`${resolved[i]!.sets} · ${resolved[i]!.reps} reps`:r.group}</em></span>
     <button className="v106RemoveExercise" aria-label={`Retirer ${r.name}`} onClick={()=>onRemoveExercise(i)}>×</button>
    </div>)}
   </div>
   {tpl.exercises.length===0&&<p className="v9LibEmpty">Aucun exercice. Touche "+ Ajouter un exercice" pour commencer.</p>}
-  <button className="v9Outline" onClick={()=>setPickerOpen(true)}>+ AJOUTER UN EXERCICE</button>
+  <button className="v9Outline v106AddExercise" onClick={()=>setPickerOpen(true)}><Icon name="plus" size={14}/> AJOUTER UN EXERCICE</button>
   {pickerOpen&&<ExercisePickerSheet exclude={tpl.exercises} close={()=>setPickerOpen(false)} onPick={ref=>{onAddExercise(ref);setPickerOpen(false)}}/>}
   {renaming&&<RenameSheet initial={tpl.name} title="RENOMMER LE TEMPLATE" placeholder="ex. Haut du corps — variante" confirmLabel="ENREGISTRER" close={()=>setRenaming(false)} onSave={onRename}/>}
  </main>
@@ -101,6 +102,7 @@ export function MesSeances({setScreen}:{setScreen:(s:Screen)=>void}){
  const [templates,setTemplatesState]=useState<WorkoutTemplate[]>(()=>readTemplates())
  const [editingId,setEditingId]=useState<string|null>(null)
  const [creating,setCreating]=useState(false)
+ const [menuFor,setMenuFor]=useState<string|null>(null)
  const setTemplates=(next:WorkoutTemplate[])=>{setTemplatesState(next);writeTemplates(next)}
 
  const createTemplate=(name:string)=>{
@@ -139,10 +141,13 @@ export function MesSeances({setScreen}:{setScreen:(s:Screen)=>void}){
      <span><b>{t.name}</b><em>{t.exercises.length} exercice{t.exercises.length>1?'s':''} · ~{estimateTemplateMinutes(t)} min</em></span>
      <i>›</i>
     </button>
-    <button className="v9TemplateDelete" aria-label={`Supprimer ${t.name}`} onClick={()=>deleteTemplate(t.id)}>×</button>
+    <button className="v9TemplateDelete" aria-label={`Options ${t.name}`} onClick={()=>setMenuFor(t.id)}><Icon name="moreHorizontal" size={16}/></button>
    </div>)}
   </section>
   {templates.length===0&&<p className="v9LibEmpty">Aucun template. Touche ＋ pour en créer un.</p>}
   {creating&&<RenameSheet initial="" title="NOUVEAU TEMPLATE" placeholder="ex. Haut du corps — variante" confirmLabel="CRÉER LE TEMPLATE" close={()=>setCreating(false)} onSave={createTemplate}/>}
+  {menuFor&&<OptionsSheet title="OPTIONS DU TEMPLATE" close={()=>setMenuFor(null)} options={[
+   {label:'Supprimer',danger:true,onClick:()=>deleteTemplate(menuFor)},
+  ]}/>}
  </main>
 }

@@ -11,7 +11,7 @@ import {
  deleteWorkoutSet, logWorkoutSet, readJSON, readWorkoutHistory, todayISO, writeJSON,
 } from '../storage'
 import { estimate1RM, estimateSessionMinutes, fmtHistoryDate, padDone, suggestProgression, thumbFallback } from '../utils'
-import { OptionsSheet, Toast } from '../components/Shared'
+import { Icon, OptionsSheet, Toast } from '../components/Shared'
 
 export function Workout({view,setView,setScreen,templateId}:{view:WorkoutView,setView:(v:WorkoutView)=>void,setScreen:(s:Screen)=>void,templateId:string|undefined}){
  const [selected,setSelected]=useState(0)
@@ -120,11 +120,12 @@ function Exercise({item,index,total,templateName,setView,onDone,onSwipe,isReplac
    <button className="v93VideoMedia v9ExerciseThumb" onClick={openVideo} aria-label="Voir la vidéo de l'exercice"><img src={item.img} onError={thumbFallback} draggable={false}/><i>▶</i></button>
   </div>
   </div>
+  <span className="v9GroupTag">{group}</span>
   <p className="v9ExerciseMuscles"><b>Cible</b> {item.target} <b>· Secondaire</b> {item.secondary}</p>
-  <section className="v93Prescription"><span><small>ZONE REPS</small><b>{item.reps}</b></span><span><small>RIR CIBLE</small><b>{item.rir}</b></span><span><small>REPOS</small><b>{item.rest}</b></span></section>
+  <section className="v93Prescription"><span><Icon name="chart" size={13}/><small>ZONE REPS</small><b>{item.reps}</b></span><span><Icon name="flame" size={13}/><small>RIR CIBLE</small><b>{item.rir}</b></span><span><Icon name="moon" size={13}/><small>REPOS</small><b>{item.rest}</b></span></section>
   <section className="v9SetsTable">
    <div className="v9SetsHead"><span>#</span><span>POIDS (KG)</span><span>RÉP.</span><span>RIR</span></div>
-   {todaysSets.length>0&&<div className="v9TodaySets">{todaysSets.map((s,i)=><div key={s.id??i}><b>#{i+1}</b><span>{s.weight} kg × {s.reps}</span><em>RIR {s.rir??'—'}</em><button onClick={()=>removeSet(s.id)} aria-label="Supprimer cette série">×</button></div>)}</div>}
+   {todaysSets.length>0&&<div className="v9TodaySets">{todaysSets.map((s,i)=><div key={s.id??i}><i className="v9SetDone"><Icon name="check" size={11}/></i><span>{s.weight} kg × {s.reps}</span><em>RIR {s.rir??'—'}</em><button onClick={()=>removeSet(s.id)} aria-label="Supprimer cette série">×</button></div>)}</div>}
    <div className="v9SetPanel"><small>SÉRIE {todaysSets.length+1}</small>
     <div className="v9SetRow">
      <i className="v9SetIndex">{todaysSets.length+1}</i>

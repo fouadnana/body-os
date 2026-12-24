@@ -21,12 +21,19 @@ const MUSCLE_HIGHLIGHT:Record<SessionGroup,string>={
  'L5-S1':'M22 38h16v10H22Z',
 }
 function MuscleIcon({group}:{group:SessionGroup}){
+ const gid=`v107mi-${group.replace(/[^a-zA-Z0-9]/g,'')}`
  return <svg width="34" height="40" viewBox="0 0 60 80" aria-hidden="true">
-  <circle cx="30" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="2" opacity=".5"/>
-  <path d="M20 20h20v28H20Z" fill="none" stroke="currentColor" strokeWidth="2" opacity=".5"/>
-  <path d="M20 48h8v26h-8ZM32 48h8v26h-8Z" fill="none" stroke="currentColor" strokeWidth="2" opacity=".5"/>
-  <path d="M12 22h7v20h-7ZM41 22h7v20h-7Z" fill="none" stroke="currentColor" strokeWidth="2" opacity=".5"/>
-  <path d={MUSCLE_HIGHLIGHT[group]} fill="var(--accent2)" opacity=".85"/>
+  <defs>
+   <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stopColor="var(--cyan)"/>
+    <stop offset="1" stopColor="var(--accent2)"/>
+   </linearGradient>
+  </defs>
+  <circle cx="30" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="2" opacity=".45"/>
+  <path d="M20 20h20v28H20Z" fill="none" stroke="currentColor" strokeWidth="2" opacity=".45"/>
+  <path d="M20 48h8v26h-8ZM32 48h8v26h-8Z" fill="none" stroke="currentColor" strokeWidth="2" opacity=".45"/>
+  <path d="M12 22h7v20h-7ZM41 22h7v20h-7Z" fill="none" stroke="currentColor" strokeWidth="2" opacity=".45"/>
+  <path d={MUSCLE_HIGHLIGHT[group]} fill={`url(#${gid})`} style={{filter:`drop-shadow(0 0 3px var(--cyan))`}}/>
  </svg>
 }
 
@@ -55,7 +62,7 @@ function FicheExercice({entry,isFavorite,onToggleFavorite,close}:{entry:LibraryE
    <img src={entry.img} onError={thumbFallback} draggable={false}/>
    <button onClick={e=>{e.stopPropagation();openVideo()}}>▶</button>
   </section>
-  <div className="v106FicheTags"><span>{entry.group}</span><span>{entry.equipment}</span></div>
+  <div className="v106FicheTags v106FicheTagsGrad"><span>{entry.group}</span><span>{entry.equipment}</span></div>
   <div className="v9Segments">
    <button className={tab==='infos'?'active':''} onClick={()=>setTab('infos')}>INFOS</button>
    <button className={tab==='muscles'?'active':''} onClick={()=>setTab('muscles')}>MUSCLES</button>
@@ -63,10 +70,10 @@ function FicheExercice({entry,isFavorite,onToggleFavorite,close}:{entry:LibraryE
   </div>
 
   {tab==='infos'&&<div className="v106FicheTab">
-   <div className="v106Prescription"><span><small>ZONE REPS</small><b>{entry.reps}</b></span><span><small>RIR CIBLE</small><b>{entry.rir}</b></span><span><small>REPOS</small><b>{entry.rest}</b></span></div>
+   <div className="v106Prescription"><span><Icon name="chart" size={14}/><small>ZONE REPS</small><b>{entry.reps}</b></span><span><Icon name="flame" size={14}/><small>RIR CIBLE</small><b>{entry.rir}</b></span><span><Icon name="moon" size={14}/><small>REPOS</small><b>{entry.rest}</b></span></div>
 
    <section className="v106Progression">
-    <header><b>PROGRESSION (SUGGESTION)</b></header>
+    <header><Icon name="trendUp" size={13}/><b>PROGRESSION (SUGGESTION)</b></header>
     {!lastPast
      ?<p className="v94NoData">Pas encore de série enregistrée pour cet exercice — ta première séance servira de référence.</p>
      :!progression
@@ -74,11 +81,11 @@ function FicheExercice({entry,isFavorite,onToggleFavorite,close}:{entry:LibraryE
       :!editing?<>
        <p><small>DERNIÈRE FOIS</small> {lastPast.weight} kg × {lastPast.reps} {lastPast.rir!=null?`(RIR ${lastPast.rir})`:''} → <small>SUGGESTION</small> <b>{progression.weight} kg × {progression.reps}</b></p>
        <p className="v9ProgressionNote">💡 {progression.reason}</p>
-       <div className="v106FicheActions"><button className="v9Primary" onClick={()=>applySuggestion({weight:progression.weight,reps:progression.reps,rir:progression.rir})}>APPLIQUER</button><button className="v9Outline" onClick={()=>{setDraft({weight:progression.weight,reps:progression.reps,rir:progression.rir});setEditing(true)}}>MODIFIER</button></div>
+       <div className="v106FicheActions"><button className="v9Primary" onClick={()=>applySuggestion({weight:progression.weight,reps:progression.reps,rir:progression.rir})}><Icon name="check" size={13}/> APPLIQUER</button><button className="v9Outline" onClick={()=>{setDraft({weight:progression.weight,reps:progression.reps,rir:progression.rir});setEditing(true)}}><Icon name="pencil" size={13}/> MODIFIER</button></div>
       </>:<>
        <div className="v9Load"><button onClick={()=>setDraft(d=>({...d,weight:Math.max(0,d.weight-2.5)}))}>−</button><b>{draft.weight}</b><em>KG</em><button onClick={()=>setDraft(d=>({...d,weight:d.weight+2.5}))}>+</button></div>
        <div className="v9SetMeta"><span><small>RÉPÉTITIONS</small><div className="v9RirStepper"><button onClick={()=>setDraft(d=>({...d,reps:Math.max(1,d.reps-1)}))}>−</button><b>{draft.reps}</b><button onClick={()=>setDraft(d=>({...d,reps:d.reps+1}))}>+</button></div></span><span><small>RIR</small><div className="v9RirStepper"><button onClick={()=>setDraft(d=>({...d,rir:Math.max(0,d.rir-1)}))}>−</button><b>{draft.rir}</b><button onClick={()=>setDraft(d=>({...d,rir:Math.min(5,d.rir+1)}))}>+</button></div></span></div>
-       <div className="v106FicheActions"><button className="v9Primary" onClick={()=>applySuggestion(draft)}>APPLIQUER</button><button onClick={()=>setEditing(false)}>ANNULER</button></div>
+       <div className="v106FicheActions"><button className="v9Primary" onClick={()=>applySuggestion(draft)}><Icon name="check" size={13}/> APPLIQUER</button><button onClick={()=>setEditing(false)}>ANNULER</button></div>
       </>}
    </section>
 

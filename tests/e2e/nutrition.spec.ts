@@ -22,15 +22,15 @@ test.describe('Nutrition', () => {
     await page.goto('/')
     await goNav(page, 'Nutrition')
     await expect(page.locator('.v9MealList')).toBeVisible()
-    await expect(page.locator('.v9MacroRing')).toBeVisible()
+    await expect(page.locator('.v108Ring')).toBeVisible()
 
     await page.locator('.v97ModeTabs button', { hasText: 'ALIMENTS' }).click()
     await expect(page.locator('.v97Recipes')).toBeVisible()
-    await expect(page.locator('.v9MacroRing')).toBeVisible()
+    await expect(page.locator('.v108Ring')).toBeVisible()
 
     await page.locator('.v97ModeTabs button', { hasText: 'MACROS' }).click()
     await expect(page.locator('.v9NutritionTrend')).toBeVisible()
-    await expect(page.locator('.v9MacroRing')).toBeVisible()
+    await expect(page.locator('.v108Ring')).toBeVisible()
 
     await page.locator('.v97ModeTabs button', { hasText: 'REPAS' }).click()
     await expect(page.locator('.v9MealList')).toBeVisible()
@@ -95,7 +95,7 @@ test.describe('Nutrition', () => {
     await page.locator('.v96NutritionSettings input[type=number]').first().fill('2200')
     await page.locator('.v96NutritionSettings footer button.primary').click()
     await expect(page.locator('.v93Toast')).toContainText('Réglages enregistrés')
-    const ringText = (await page.locator('.v9MacroRing b').textContent())?.replace(/\D/g, '')
-    expect(ringText).toBe('2200')
+    const ringTarget = (await page.locator('.v108RingText small').textContent())?.replace(/\D/g, '')
+    expect(ringTarget).toBe('2200')
   })
 })

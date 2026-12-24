@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test'
+import { seedTodayTemplate } from './helpers'
 
 test.describe('Workout — séries multiples, RIR, suppression (Phase 2)', () => {
   test('validating a set adds it to the "séries d\'aujourd\'hui" table with its RIR', async ({ page }) => {
+    await seedTodayTemplate(page)
     await page.goto('/')
     await page.locator('.v9Bottom button', { hasText: 'Séance' }).click()
     await page.locator('.v9ExerciseList button').first().click()
@@ -14,6 +16,7 @@ test.describe('Workout — séries multiples, RIR, suppression (Phase 2)', () =>
   })
 
   test('adjusting weight and RIR before validating a second set logs the new values, not the first set\'s', async ({ page }) => {
+    await seedTodayTemplate(page)
     await page.goto('/')
     await page.locator('.v9Bottom button', { hasText: 'Séance' }).click()
     await page.locator('.v9ExerciseList button').first().click()
@@ -33,6 +36,7 @@ test.describe('Workout — séries multiples, RIR, suppression (Phase 2)', () =>
   })
 
   test('deleting a logged set removes it from the table and from history', async ({ page }) => {
+    await seedTodayTemplate(page)
     await page.goto('/')
     await page.locator('.v9Bottom button', { hasText: 'Séance' }).click()
     await page.locator('.v9ExerciseList button').first().click()
@@ -52,6 +56,7 @@ test.describe('Workout — séries multiples, RIR, suppression (Phase 2)', () =>
   })
 
   test('the "séries d\'aujourd\'hui" section is absent before any set is validated', async ({ page }) => {
+    await seedTodayTemplate(page)
     await page.goto('/')
     await page.locator('.v9Bottom button', { hasText: 'Séance' }).click()
     await page.locator('.v9ExerciseList button').first().click()
